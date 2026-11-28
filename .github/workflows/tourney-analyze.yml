@@ -1,0 +1,23 @@
+name: tournament-analysis
+# After the holdout: every pre-registered variant on the holdout years (for
+# transparency) and daily series of the shortlisted momentum strategy. Chooses nothing.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch]"
+      - run: python -u data/fetch.py tourney
+      - run: PYTHONPATH=src python -m tourney.analyze
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/tourney
+          git commit -m "Tournament analysis: all variants on holdout; momentum daily series" || echo nothing
+          git checkout -- . && git pull --rebase origin main && git push origin HEAD:main
