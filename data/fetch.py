@@ -254,6 +254,23 @@ def build_taxed():
             print(f"FAILED {f}: {e}")
 
 
+def build_uk_cashfix():
+    """Robustness for test E: the IMF UK T-bill series stops in Aug 2016. Splice it with the
+    daily return of a sterling ultrashort bond fund (iShares ERNS.L) from then on."""
+    global CLEAN
+    p, src = yahoo(["ISF.L", "^FTSE"], start="1995-01-01")
+    r = to_returns(clean_prices(p, src))
+    rate, rid = short_rate(["IR3TIB01GBM156N"], ["IMF/IFS/M.GB.FITB_PA"])
+    cash = rate_daily(rate, r.index)
+    e, esrc = yahoo(["ERNS.L"], start="2013-01-01")
+    er = to_returns(clean_prices(e, esrc)).reindex(r.index).fillna(0.0)
+    cut = rate.index[-1] + pd.offsets.MonthEnd(0)
+    cash = cash.where(r.index <= cut, er)
+    CLEAN = HERE / "alt"
+    write("uk.csv", r, cash, cash, f"iShares Core FTSE 100 via Yahoo {src}; cash from {rid} to "
+                                   f"{rate.index[-1].date()}, then {esrc} daily returns")
+
+
 if __name__ == "__main__":
     import sys
     if (HERE / "report.json").exists():
@@ -261,7 +278,7 @@ if __name__ == "__main__":
     parts = sys.argv[1:] or ["us", "etfs", "taxed"]
     for part in parts:
         try:
-            {"us": build_us, "etfs": build_etfs, "taxed": build_taxed}[part]()
+            {"us": build_us, "etfs": build_etfs, "taxed": build_taxed, "uk_cashfix": build_uk_cashfix}[part]()
         except Exception as e:
             REPORT.setdefault("failed", {})[part] = str(e)
             print(f"FAILED {part}: {e}")

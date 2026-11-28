@@ -291,12 +291,33 @@ def tab_data(cfg, chosen, root: Path):
     return "\n".join(lines)
 
 
+def tab_sources(root: Path):
+    rep = json.loads((root / "data" / "report.json").read_text())
+    esc = lambda x: str(x).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&").replace("^", r"\^{}")  # noqa: E731
+    lines = [r"\begin{table}[h]\centering\footnotesize",
+             r"\caption{Data files built by \texttt{data/fetch.py}, with the first 12 characters of each file's SHA-256.}"
+             r"\label{tab:sources}",
+             r"\begin{tabular}{p{1.6cm}p{2.1cm}p{8.6cm}l}\toprule File & Dates & Source & SHA-256 \\ \midrule"]
+    for f, v in rep.get("files", {}).items():
+        lines.append(f"{esc(f)} & {v['first'][:7]} to {v['last'][:7]} & {esc(v['note'])} & "
+                     f"\\texttt{{{rep.get('sha256', {}).get(f, '')[:12]}}} \\\\")
+    cl = rep.get("cleaning", {})
+    lines += [r"\bottomrule\end{tabular}",
+              r"\par\smallskip Prices replaced as isolated bad ticks: " +
+              (", ".join(f"{esc(k)} {v}" for k, v in cl.items()) or "none") + ".",
+              r"\end{table}"]
+    return "\n".join(lines)
+
+
 def build(cfg, out: Path):
     out = Path(out)
     chosen = json.loads((Path(__file__).resolve().parents[2] / "configs" / "chosen.json").read_text())
     res = load(out, cfg)
     tdir, fdir = out / "tables", out / "figures"
     fdir.mkdir(parents=True, exist_ok=True)
+    root = Path(__file__).resolve().parents[2]
+    if (root / "data" / "report.json").exists():
+        write(tdir / "sources.tex", tab_sources(root))
     write(tdir / "data.tex", tab_data(cfg, chosen, Path(__file__).resolve().parents[2]))
     write(tdir / "main_untaxed.tex", tab_main(res, cfg, [k for k in UNTAXED if k in res],
           "Untaxed tests, holdout years. Net of trading costs.", "tab:untaxed"))

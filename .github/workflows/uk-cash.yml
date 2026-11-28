@@ -1,0 +1,22 @@
+name: robustness-uk-cash
+# Post-freeze robustness check for test E with corrected sterling cash returns.
+# Uses the frozen parameters in configs/chosen.json; nothing is retrained.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch]"
+      - run: python -u data/fetch.py uk_cashfix
+      - run: python -m bands holdout --data data/alt --only E --out results/holdout_ukcash
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/holdout_ukcash
+          git commit -m "Robustness: test E with corrected sterling cash" || echo nothing
+          git pull --rebase origin main && git push origin HEAD:main
