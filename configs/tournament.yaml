@@ -1,0 +1,91 @@
+# Strategy tournament. Written and committed BEFORE any tournament data was
+# downloaded or any candidate was run. Selection uses training years only.
+# The holdout years are run once, after the finalist is chosen, for every
+# candidate's chosen variant, and all of them are reported.
+#
+# Every decision at the close of day t uses data up to the close of day t-1.
+# All returns are net of the stated one-way costs on traded notional.
+
+selection:
+  metric: training net Sharpe ratio (annualised, from daily returns, excess of cash)
+  variant_rule: best training Sharpe within each candidate
+  deflation: deflated Sharpe ratio (Bailey & Lopez de Prado 2014) with N = all variants in the tournament
+  shortlist: candidates whose chosen variant beats its benchmark's training Sharpe and has deflated Sharpe > 0.90
+  finalist: chosen by the author from the shortlist, on training results only
+
+candidates:
+  T1_flow:
+    name: Front-running month-end rebalancing flows
+    base: Harvey, Mazzoleni & Melone (2025), The Unintended Consequences of Rebalancing
+    twist: free month-to-date stock-bond gap as the flow signal, plus the start-of-month reversal leg
+    data: SPY, TLT (Yahoo), cash = BIL / Ken French T-bill
+    rule: >
+      k trading days before month end, if |MTD return SPY - MTD return TLT| > threshold, go short the
+      month's winner and long the loser (100% notional each) until the last close of the month; if
+      reversal_days > 0, then hold the opposite position for that many days of the new month. Otherwise cash.
+    grid: {k: [1, 2, 3], reversal_days: [0, 2], threshold: [0.0, 0.02]}
+    cost: 0.0003
+    benchmark: cash (an overlay; its Sharpe must be > 0)
+    train: ["2002-08-01", "2013-12-31"]
+    holdout: ["2014-01-01", "end"]
+
+  T2_tom:
+    name: Turn of the month with a trend filter
+    base: Lakonishok & Smidt (1988); McConnell & Xu (2008)
+    twist: hold the market only in the turn-of-month window and only when it is above its 200-day average
+    data: Ken French daily market and T-bill
+    rule: hold the market from the close k days before month end to the close of day j of the next month, else T-bills
+    grid: {k: [1, 2], j: [2, 3], trend_filter: [false, true]}
+    cost: 0.0005
+    benchmark: buy and hold the market
+    train: ["1927-01-01", "1999-12-31"]
+    holdout: ["2000-01-01", "end"]
+
+  T3_btc_demon:
+    name: Shannon's demon on Bitcoin
+    base: Luenberger (1998) volatility pumping; Rattray et al. (2020) trend delay
+    twist: rebalance a volatile asset against cash inside a band, delaying purchases while its 3-month trend is negative
+    data: BTC-USD (Yahoo), cash = BIL
+    rule: target weight w in BTC; at month end trade back to the band edge if outside +/- delta; with trend delay, skip purchases when BTC's 3-month return is negative
+    grid: {w: [0.2, 0.5], delta: [0.05, 0.10, 0.20], trend_delay: [false, true]}
+    cost: 0.0010
+    benchmark: the same target weight rebalanced monthly
+    train: ["2015-01-01", "2019-12-31"]
+    holdout: ["2020-01-01", "end"]
+
+  T4_vm_momentum:
+    name: Volatility-managed momentum with a crash filter
+    base: Barroso & Santa-Clara (2015); Daniel & Moskowitz (2016)
+    twist: switch momentum off in bear markets (market's 24-month return negative) on top of volatility scaling
+    data: Ken French daily momentum factor (UMD), market, T-bill
+    rule: exposure to UMD = 12% / realised UMD volatility over the lookback, capped at 2, set monthly; with the filter, exposure x 0 in bear markets
+    grid: {lookback_days: [63, 126], filter: [none, bear, bear_and_highvol]}
+    cost: 0.0010
+    benchmark: unscaled UMD
+    note: UMD is a long-short factor, gross of its internal trading costs; only changes in exposure are charged
+    train: ["1928-01-01", "1999-12-31"]
+    holdout: ["2000-01-01", "end"]
+
+  T5_vm_market:
+    name: Volatility-managed market with a trend filter
+    base: Moreira & Muir (2017)
+    twist: volatility scaling only while the market is above its 10-month average; T-bills otherwise
+    data: Ken French daily market and T-bill
+    rule: market exposure = 16% / realised volatility over the lookback, capped, set monthly
+    grid: {lookback_days: [21, 63], cap: [1.0, 1.5], trend_filter: [false, true]}
+    cost: 0.0005
+    benchmark: buy and hold the market
+    train: ["1927-01-01", "1999-12-31"]
+    holdout: ["2000-01-01", "end"]
+
+  T6_tsmom:
+    name: Multi-asset trend following with rebalancing bands
+    base: Moskowitz, Ooi & Pedersen (2012); Faber (2007)
+    twist: trade only when a position drifts more than 20% (relative) from target, to cut turnover
+    data: SPY, EFA, EEM, IEF, TLT, GLD, DBC, VNQ, cash = BIL (Yahoo)
+    rule: monthly, each asset gets 1/8 (optionally scaled to 10% volatility, capped at 2/8) if its lookback return beats cash, else 0; the rest in cash
+    grid: {lookback: [6, 12, blend_1_3_12], vol_scale: [false, true], banded: [false, true]}
+    cost: 0.0005
+    benchmark: equal weight of the eight ETFs, rebalanced monthly
+    train: ["2008-01-01", "2016-12-31"]
+    holdout: ["2017-01-01", "end"]
