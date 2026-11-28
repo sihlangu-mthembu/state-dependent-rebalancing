@@ -12,7 +12,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -e ".[fetch]"
-      - run: python data/fetch.py
-      - run: cat data/report.json
-      - uses: actions/upload-artifact@v4
-        with: { name: data-report, path: data/report.json }
+      - name: US index data
+        timeout-minutes: 8
+        run: python -u data/fetch.py us
+        continue-on-error: true
+      - name: ETFs
+        timeout-minutes: 8
+        run: python -u data/fetch.py etfs
+        continue-on-error: true
+      - name: Taxed markets
+        timeout-minutes: 8
+        run: python -u data/fetch.py taxed
+        continue-on-error: true
+      - run: ls -la data/clean || true

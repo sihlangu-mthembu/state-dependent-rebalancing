@@ -22,7 +22,8 @@ REPORT: dict = {}
 def get(url, tries=4):
     for k in range(tries):
         try:
-            r = requests.get(url, headers=UA, timeout=60)
+            print(f"  GET {url}", flush=True)
+            r = requests.get(url, headers=UA, timeout=(15, 60))
             if r.status_code == 200 and r.content:
                 return r.content
             print(f"  {url} -> HTTP {r.status_code}")
@@ -74,6 +75,7 @@ def yahoo(tickers: list[str], start="1990-01-01") -> tuple[pd.Series, str]:
     for t in tickers:
         for k in range(3):
             try:
+                print(f"  yahoo {t} try {k + 1}", flush=True)
                 df = yf.download(t, start=start, auto_adjust=True, progress=False, threads=False)
                 if df is not None and len(df) > 500:
                     s = df["Close"]
@@ -203,6 +205,8 @@ def build_taxed():
 
 if __name__ == "__main__":
     import sys
+    if (HERE / "report.json").exists():
+        REPORT.update(json.loads((HERE / "report.json").read_text()))
     parts = sys.argv[1:] or ["us", "etfs", "taxed"]
     for part in parts:
         try:
