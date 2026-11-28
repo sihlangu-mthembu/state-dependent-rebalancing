@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small
+\caption{Holdout summary. Sharpe ratios of the state-dependent band (SDB), Strategic Rebalancing (SR) and the fixed band (FB); the difference to SR with its HAC $p$-value; the difference in maximum drawdown to SR (positive = shallower) with its bootstrap $p$-value; and the parameters chosen on training years.}\label{tab:summary}
+\begin{tabular}{lrrrrrrrl}\toprule
+Test & SDB & SR & FB & SDB$-$SR & $p$ & $\Delta$MaxDD & $p$ & $\delta_0,a,b,c$ \\ \midrule
+A & 0.58 & 0.57 & 0.58 & 0.01 & 0.78 & -4.7 & 0.10 & 2.5, 0.0, 0, 0 \\
+B & 0.52 & 0.48 & 0.52 & 0.03 & 0.09 & -2.1 & 0.38 & 10.0, 0.0, 0, 0 \\
+C1 & 0.69 & 0.68 & 0.69 & 0.00 & 0.90 & -2.3 & 0.02 & 10.0, 10.0, 0, 0 \\
+C2 & 0.39 & 0.38 & 0.40 & 0.01 & 0.07 & -0.3 & 0.06 & 2.5, 0.0, 10, 0 \\
+C3 & 0.26 & 0.25 & 0.26 & 0.01 & 0.18 & -0.8 & 0.37 & 2.5, 0.0, 10, 0 \\
+C4 & 0.72 & 0.71 & 0.72 & 0.01 & 0.03 & -0.1 & 0.64 & 2.5, 0.0, 10, 8 \\
+\midrule
+D & 0.25 & 0.24 & 0.25 & 0.01 & 0.03 & -0.2 & 0.17 & 2.5, 0.0, 10, 0 \\
+E & 0.43 & 0.43 & 0.44 & 0.00 & 0.50 & -0.2 & 0.04 & 2.5, 0.0, 10, 0 \\
+F & 0.47 & 0.47 & 0.48 & 0.00 & 0.71 & 0.1 & 0.99 & 2.5, 0.0, 10, 0 \\
+\bottomrule\end{tabular}
+\par\smallskip\footnotesize $\delta_0$, $a$, $b$ in percentage points; $c$ multiplies the cost of buying.
+\end{table}

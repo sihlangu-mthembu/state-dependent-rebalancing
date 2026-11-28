@@ -1,0 +1,99 @@
+A ['2000-01-03', '2026-09-30']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0716  0.0933  ...     0.0      0.6123
+buy_and_hold           0.0718  0.0891  ...     0.0      0.5614
+monthly                0.0696  0.0936  ...     0.0      0.6008
+quarterly              0.0717  0.0932  ...     0.0      0.6025
+fixed_band             0.0716  0.0933  ...     0.0      0.6123
+strategic_rebalancing  0.0688  0.0892  ...     0.0      0.5839
+crowd_2pct             0.0700  0.0936  ...     0.0      0.6046
+
+[7 rows x 7 columns]
+B ['2000-01-03', '2026-09-30']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0674  0.0980  ...     0.0      0.6449
+buy_and_hold           0.0694  0.1032  ...     0.0      0.6600
+monthly                0.0616  0.0937  ...     0.0      0.6006
+quarterly              0.0624  0.0934  ...     0.0      0.6026
+fixed_band             0.0674  0.0980  ...     0.0      0.6449
+strategic_rebalancing  0.0608  0.0900  ...     0.0      0.5890
+crowd_2pct             0.0622  0.0939  ...     0.0      0.6049
+
+[7 rows x 7 columns]
+C1 ['2018-08-27', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.1002  0.1086  ...     0.0      0.6769
+buy_and_hold           0.1016  0.1103  ...     0.0      0.6904
+monthly                0.0949  0.0992  ...     0.0      0.6011
+quarterly              0.0957  0.0992  ...     0.0      0.6049
+fixed_band             0.0997  0.1072  ...     0.0      0.6655
+strategic_rebalancing  0.0934  0.0984  ...     0.0      0.5993
+crowd_2pct             0.0959  0.0992  ...     0.0      0.6040
+
+[7 rows x 7 columns]
+C2 ['2018-08-27', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0614  0.0954  ...     0.0      0.6073
+buy_and_hold           0.0614  0.0984  ...     0.0      0.6339
+monthly                0.0620  0.0959  ...     0.0      0.6008
+quarterly              0.0629  0.0956  ...     0.0      0.6031
+fixed_band             0.0622  0.0965  ...     0.0      0.6127
+strategic_rebalancing  0.0599  0.0935  ...     0.0      0.5938
+crowd_2pct             0.0627  0.0960  ...     0.0      0.6043
+
+[7 rows x 7 columns]
+C3 ['2018-08-27', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0507  0.1094  ...     0.0      0.6045
+buy_and_hold           0.0471  0.1115  ...     0.0      0.6143
+monthly                0.0503  0.1097  ...     0.0      0.6010
+quarterly              0.0511  0.1096  ...     0.0      0.6022
+fixed_band             0.0507  0.1098  ...     0.0      0.6071
+strategic_rebalancing  0.0485  0.1060  ...     0.0      0.5882
+crowd_2pct             0.0508  0.1094  ...     0.0      0.6002
+
+[7 rows x 7 columns]
+C4 ['2018-08-27', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0982  0.1000  ...     0.0      0.6083
+buy_and_hold           0.1037  0.1217  ...     0.0      0.7029
+monthly                0.0964  0.0991  ...     0.0      0.6019
+quarterly              0.0963  0.1000  ...     0.0      0.6057
+fixed_band             0.0989  0.1007  ...     0.0      0.6128
+strategic_rebalancing  0.0963  0.0988  ...     0.0      0.6004
+crowd_2pct             0.0971  0.0997  ...     0.0      0.6069
+
+[7 rows x 7 columns]
+D ['2019-07-01', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0847  0.0955  ...  0.0000      0.6038
+buy_and_hold           0.0822  0.0967  ...  0.0000      0.6179
+monthly                0.0845  0.0957  ...  0.0001      0.6008
+quarterly              0.0852  0.0958  ...  0.0001      0.6026
+fixed_band             0.0850  0.0956  ...  0.0000      0.6067
+strategic_rebalancing  0.0832  0.0938  ...  0.0001      0.5978
+crowd_2pct             0.0851  0.0957  ...  0.0001      0.6007
+
+[7 rows x 7 columns]
+E ['2019-06-17', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0330  0.0762  ...  0.0000      0.6061
+buy_and_hold           0.0330  0.0758  ...  0.0000      0.6107
+monthly                0.0328  0.0764  ...  0.0002      0.6008
+quarterly              0.0331  0.0758  ...  0.0001      0.6036
+fixed_band             0.0339  0.0765  ...  0.0000      0.6148
+strategic_rebalancing  0.0319  0.0743  ...  0.0001      0.5941
+crowd_2pct             0.0328  0.0766  ...  0.0001      0.6051
+
+[7 rows x 7 columns]
+F ['2019-10-07', '2026-11-27']
+                         cagr     vol  ...  tax_pa  avg_weight
+state_band             0.0577  0.0996  ...  0.0000      0.6066
+buy_and_hold           0.0597  0.1059  ...  0.0000      0.6641
+monthly                0.0591  0.1007  ...  0.0001      0.6013
+quarterly              0.0598  0.1000  ...  0.0001      0.6044
+fixed_band             0.0587  0.1013  ...  0.0000      0.6146
+strategic_rebalancing  0.0573  0.0993  ...  0.0001      0.5985
+crowd_2pct             0.0599  0.1003  ...  0.0001      0.6039
+
+[7 rows x 7 columns]

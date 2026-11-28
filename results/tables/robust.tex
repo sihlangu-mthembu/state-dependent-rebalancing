@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small
+\caption{Robustness (holdout Sharpe ratios). Double costs: non-tax costs doubled. Same risk: each rule's target shifted so its average stock weight equals the benchmark's. Mid-month: checks on the first trading day on or after the 15th. DSR: deflated Sharpe ratio of the chosen version on training years, for 144 versions tried.}\label{tab:robust}
+\begin{tabular}{lrrrrrrr}\toprule
+ & \multicolumn{2}{c}{Double costs} & \multicolumn{2}{c}{Same risk} & \multicolumn{2}{c}{Mid-month} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Test & SDB & SR & SDB & SR & SDB & SR & DSR \\ \midrule
+A & 0.58 & 0.57 & 0.58 & 0.57 & 0.58 & 0.58 & 0.99 \\
+B & 0.52 & 0.48 & 0.52 & 0.48 & 0.52 & 0.48 & 0.99 \\
+C1 & 0.69 & 0.68 & 0.69 & 0.68 & 0.69 & 0.69 & 1.00 \\
+C2 & 0.39 & 0.38 & 0.39 & 0.38 & 0.42 & 0.39 & 0.94 \\
+C3 & 0.26 & 0.25 & 0.26 & 0.25 & 0.28 & 0.25 & 0.77 \\
+C4 & 0.72 & 0.71 & 0.72 & 0.71 & 0.72 & 0.71 & 0.51 \\
+D & 0.25 & 0.24 & 0.25 & 0.24 & 0.27 & 0.23 & 0.69 \\
+E & 0.43 & 0.43 & 0.43 & 0.43 & 0.46 & 0.43 & 0.82 \\
+F & 0.47 & 0.47 & 0.47 & 0.47 & 0.52 & 0.48 & 0.98 \\
+\bottomrule\end{tabular}
+\end{table}
