@@ -1,0 +1,95 @@
+name: paper
+
+# Two stages, in this order:
+#  1. train   - download data, choose parameters on training years only,
+#               commit configs/chosen.json and tag it `design-frozen`
+#  2. holdout - only after the tag exists: run the holdout years and commit results
+# Re-running with stage=holdout reuses the frozen choice and never retrains.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "all or holdout"
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    if: ${{ inputs.stage == 'all' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch,test]"
+      - run: pytest -q
+      - name: Refuse to retrain once frozen
+        run: |
+          if git rev-parse -q --verify refs/tags/design-frozen; then
+            echo "design-frozen already exists; run with stage=holdout"; exit 1; fi
+      - name: Download data
+        run: python data/fetch.py
+      - name: Hash the data used
+        run: |
+          python - <<'EOF'
+          import hashlib, json, pathlib
+          p = pathlib.Path("data/report.json"); r = json.loads(p.read_text())
+          r["sha256"] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+                         for f in sorted(pathlib.Path("data/clean").glob("*.csv"))}
+          p.write_text(json.dumps(r, indent=2))
+          EOF
+      - name: Choose parameters on training years
+        run: python -m bands train --out results/train
+      - name: Freeze the design
+        run: |
+          cp results/train/chosen.json configs/chosen.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add configs/chosen.json data/report.json results/train
+          git commit -m "Freeze design: parameters chosen on training years only"
+          git tag -a design-frozen -m "Parameters chosen before any holdout run"
+          git push origin HEAD:main
+          git push origin design-frozen
+      - uses: actions/upload-artifact@v4
+        with: { name: clean-data, path: data/clean, retention-days: 30 }
+
+  holdout:
+    needs: train
+    if: ${{ always() && (needs.train.result == 'success' || inputs.stage == 'holdout') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch,test]"
+      - name: Check the design was frozen first
+        run: |
+          git rev-parse -q --verify refs/tags/design-frozen
+          git merge-base --is-ancestor design-frozen HEAD
+          git diff --exit-code design-frozen HEAD -- configs/
+          echo "Code changed since the freeze (shown for the record):"
+          git diff --stat design-frozen HEAD -- src/
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.stage == 'all' }}
+        with: { name: clean-data, path: data/clean }
+      - name: Download data (holdout-only rerun)
+        if: ${{ inputs.stage == 'holdout' }}
+        run: python data/fetch.py
+      - name: Holdout
+        run: python -m bands holdout --out results/holdout | tee results/holdout.log
+      - name: Tables and figures
+        run: python -m bands report --out results
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Holdout results (design-frozen $(git rev-parse --short design-frozen))" || echo "nothing new"
+          git push origin HEAD:main

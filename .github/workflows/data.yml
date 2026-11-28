@@ -1,0 +1,18 @@
+name: data-check
+# Downloads the data and reports what arrived (dates, sources, cleaning).
+# It computes no strategy results, so it can run before the design is frozen.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch]"
+      - run: python data/fetch.py
+      - run: cat data/report.json
+      - uses: actions/upload-artifact@v4
+        with: { name: data-report, path: data/report.json }

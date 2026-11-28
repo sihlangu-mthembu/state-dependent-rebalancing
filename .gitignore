@@ -1,0 +1,12 @@
+data/raw/
+data/clean/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
