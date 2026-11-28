@@ -1,0 +1,7 @@
+        candidate  finalist                                                   params      cagr       vol    sharpe    max_dd  turnover_pa  avg_exposure  bench_sharpe  bench_cagr  bench_max_dd       first        last
+0         T1_flow     False          {"k": 1, "reversal_days": 2, "threshold": 0.02}  0.065654  0.076658  0.632555 -0.274273    63.083980      0.187717      0.000000         NaN      0.000000  2014-01-02  2026-11-27
+1          T2_tom      True                   {"k": 1, "j": 3, "trend_filter": true}  0.030106  0.054838  0.215875 -0.184811    17.496878      0.138864      0.419333    0.085549     -0.545655  2000-01-03  2026-09-30
+2    T3_btc_demon     False          {"w": 0.2, "delta": 0.05, "trend_delay": false}  0.135200  0.130915  0.824244 -0.208037     0.130865      0.216764      0.800092    0.123033     -0.216717  2020-01-02  2026-11-27
+3  T4_vm_momentum     False                 {"lookback_days": 126, "filter": "bear"}  0.082530  0.120518  0.558238 -0.248672     1.050079      0.883264      0.211324    0.041547     -0.632882  2000-01-03  2026-09-30
+4    T5_vm_market     False  {"lookback_days": 21, "cap": 1.5, "trend_filter": true}  0.102339  0.149134  0.598583 -0.213116     3.498221      0.926768      0.427880    0.087226     -0.545655  2000-01-03  2026-09-30
+5        T6_tsmom     False      {"lookback": 6, "vol_scale": true, "banded": false}  0.049284  0.048460  0.529337 -0.107818     2.232680      0.510274      0.534300    0.076311     -0.206753  2017-01-03  2026-11-27
