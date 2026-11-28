@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\small\caption{Each candidate's variant chosen on training years, and the spread of holdout Sharpe ratios across all its pre-registered variants.}\label{tab:variants}
+\resizebox{\textwidth}{!}{\begin{tabular}{lp{6.2cm}rrrr}\toprule
+Candidate & Chosen variant & Variants & \multicolumn{3}{c}{Holdout Sharpe, all variants} \\
+\cmidrule(lr){4-6} & & & Min & Median & Max \\ \midrule
+Month-end flow front-run & k=1, reversal=2, threshold=0.02 & 12 & 0.07 & 0.43 & 0.73 \\
+Turn of month + trend & k=1, j=3, trend filter=yes & 8 & 0.16 & 0.23 & 0.36 \\
+Bitcoin demon & w=0.2, delta=0.05, trend delay=no & 12 & 0.70 & 0.76 & 0.82 \\
+Vol-managed momentum + bear switch & lookback=126, filter=bear & 6 & 0.51 & 0.56 & 0.57 \\
+Vol-managed market + trend & lookback=21, cap=1.5, trend filter=yes & 8 & 0.45 & 0.54 & 0.63 \\
+Multi-asset trend + bands & lookback=6, vol scale=yes, banded=no & 12 & 0.44 & 0.53 & 0.58 \\
+\bottomrule\end{tabular}}
+\end{table}

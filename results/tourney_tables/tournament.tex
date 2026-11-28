@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small
+\caption{The tournament. Each candidate's variant was chosen by its training Sharpe ratio; the shortlist rule (beat the benchmark and deflated Sharpe ratio above 0.90 for all 58 variants tried) was fixed in advance. Holdout years were run once, after the finalist was chosen. Sharpe ratios are net of costs and in excess of cash; the benchmark's in brackets.}\label{tab:tournament}
+\resizebox{\textwidth}{!}{\begin{tabular}{p{3.6cm}lrrcrrr}\toprule
+ & & \multicolumn{2}{c}{Training} & & \multicolumn{3}{c}{Holdout} \\ \cmidrule(lr){3-4}\cmidrule(lr){6-8}
+Candidate & Years & Sharpe & DSR & Short- & Years & Sharpe & Max DD \\
+ & & (bench.) & & listed & & (bench.) & (bench.) \\ \midrule
+Month-end flow front-run & 2002--2013 & 0.71 (cash) & 0.41 & no & 2014--2026 & 0.63 (cash) & 27.4 (--) \\
+Turn of month + trend $\star$ & 1927--1999 & 0.92 (0.47) & 0.91 & yes & 2000--2026 & 0.22 (0.42) & 18.5 (54.6) \\
+Bitcoin demon & 2015--2019 & 1.31 (1.23) & 0.89 & no & 2020--2026 & 0.82 (0.80) & 20.8 (21.7) \\
+Vol-managed momentum + bear switch & 1928--1999 & 1.22 (0.67) & 1.00 & yes & 2000--2026 & 0.56 (0.21) & 24.9 (63.3) \\
+Vol-managed market + trend & 1927--1999 & 0.58 (0.47) & 0.05 & no & 2000--2026 & 0.60 (0.43) & 21.3 (54.6) \\
+Multi-asset trend + bands & 2008--2016 & 0.63 (0.30) & 0.34 & no & 2017--2026 & 0.53 (0.53) & 10.8 (20.7) \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize $\star$ The finalist, chosen from the shortlist on training results. Benchmarks: Month-end flow front-run: cash; Turn of month + trend: market; Bitcoin demon: same weight, monthly; Vol-managed momentum + bear switch: plain momentum; Vol-managed market + trend: market; Multi-asset trend + bands: equal weight.
+\end{table}

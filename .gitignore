@@ -10,3 +10,8 @@ paper/*.bbl
 paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
+paper_tournament/*.aux
+paper_tournament/*.log
+paper_tournament/*.out
+paper_tournament/*.fls
+paper_tournament/*.fdb_latexmk

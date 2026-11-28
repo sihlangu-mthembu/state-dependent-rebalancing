@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\small
+\caption{Volatility-managed momentum with a bear-market switch, and its parts. Daily, net of the cost of changing exposure (0.10\% one way); before the factor's own trading costs. Max DD in \%; returns and volatility in \% a year. The $p$-values test the difference in Sharpe ratio to plain momentum \citep{ledoit2008}.}\label{tab:momentum}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrrr}\toprule
+ & \multicolumn{5}{c}{Training, 1928--1999} & \multicolumn{5}{c}{Holdout, 2000--2026} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+ & Ret. & Vol. & Sharpe & $p$ & Max DD & Ret. & Vol. & Sharpe & $p$ & Max DD \\ \midrule
+Plain momentum (benchmark) & 10.5 & 10.7 & 0.67 & -- & 72.3 & 4.2 & 17.1 & 0.21 & -- & 63.3 \\
+Bear switch only & 11.9 & 8.2 & 0.99 & 0.01 & 42.2 & 6.7 & 14.3 & 0.39 & 0.24 & 39.8 \\
+Volatility scaling only & 17.3 & 12.6 & 1.06 & <0.01 & 51.0 & 8.1 & 13.1 & 0.51 & <0.01 & 28.5 \\
+\textbf{Both (the shortlisted strategy)} & 18.3 & 11.5 & 1.22 & <0.01 & 40.4 & 8.3 & 12.1 & 0.56 & 0.05 & 24.9 \\
+\bottomrule\end{tabular}}
+\end{table}

@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,multirow,graphicx,caption,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\graphicspath{{../results/tourney_figures/}}
+\input{../results/tourney_numbers.tex}
+\newcommand{\repo}{\url{https://github.com/sihlangu-mthembu/state-dependent-rebalancing}}
+
+\title{Six Remixed Anomalies, One Frozen Test:\\[2pt]
+\large Volatility-Managed Momentum with a Bear-Market Switch Survives; the Turn of the Month Does Not}
+\author{Sihlangu Mthembu\thanks{Independent researcher. Code, data scripts, the pre-registration and every
+result: \repo. I used an AI assistant (Claude, by Anthropic) to help write the code and edit the text; the
+research design, the choices recorded in the repository and all conclusions are my own responsibility.}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Most published trading strategies are tested on data their authors have already seen. I instead ran a
+small tournament under pre-registration. Six candidates, each a published anomaly with one new twist,
+were written down with all \NVariants{} of their variants, a selection rule and a shortlist rule, and
+committed to a public repository before any data was downloaded. Variants and a shortlist were chosen
+on training years only. The finalist was chosen from the shortlist, and only then were the holdout
+years run, once, for every candidate. My finalist, the turn-of-the-month effect traded only in market
+uptrends, failed. Its holdout Sharpe ratio was \TomHoldSharpe{} against \TomHoldBench{} for the market
+over 2000--\TomHoldEnd. The other shortlisted strategy survived: the momentum factor scaled to constant
+volatility and switched off when the market's two-year return is negative. Over 2000--\MomHoldEnd{} it
+earned a Sharpe ratio of \MomHoldSharpe{} against \MomHoldBench{} for plain momentum ($p=\MomPHold$).
+Its worst drawdown was \MomHoldDD\% against \MomHoldBenchDD\%. Over the six worst months for plain momentum,
+which compounded to \MomWorstSumPlain\%, it returned \MomWorstSumChosen\%. Most of the gain comes from
+volatility scaling; the bear-market switch adds crash protection. The method, including its failure,
+is the main contribution. It shows how to report a strategy search so that the result can be believed.
+\end{abstract}
+
+\noindent\textbf{Keywords:} pre-registration, backtest overfitting, momentum crashes, volatility management,
+turn of the month, out-of-sample testing.\quad \textbf{JEL:} G11, G12, G14.
+
+\section{Introduction}
+
+A backtest is only as good as the number of tries behind it. \citet{harvey2016} estimate that hundreds
+of factors have been ``discovered'' in the cross-section of returns and argue that most are false;
+\citet{mclean2016} find that anomalies lose much of their return once published; and
+\citet{bailey2014} show how a Sharpe ratio must be discounted for the number of variants tried. The
+usual paper reports one strategy and is silent about the others its author tested. A reader cannot
+tell a discovery from a survivor of many tries.
+
+Other sciences answer this with pre-registration \citep{nosek2018}: write down the hypotheses, data and
+analysis before seeing the results, and report everything. This paper applies that discipline to a
+strategy search. I set up a tournament of six candidates. Each is a strategy with a published base and
+one new twist:
+\begin{enumerate}[nosep]
+\item front-running predictable month-end rebalancing flows \citep{harvey2025};
+\item the turn-of-the-month effect \citep{lakonishok1988,mcconnell2008}, traded only in market uptrends;
+\item Shannon's demon \citep{luenberger1998} on Bitcoin, with the trend delay of \citet{rattray2020};
+\item volatility-managed momentum \citep{barroso2015} with a bear-market switch inspired by \citet{daniel2016};
+\item volatility-managed equity \citep{moreira2017} with a trend filter;
+\item multi-asset trend following \citep{moskowitz2012,faber2007} with rebalancing bands to cut trading.
+\end{enumerate}
+All \NVariants{} variants, the training and holdout years, the costs, the rule for choosing a variant,
+and the rule for the shortlist were committed to a public repository before any data was downloaded
+(Section~\ref{sec:design}). An automated workflow ran the training years, committed the leaderboard and
+tagged it. I then chose a finalist from the shortlist, committed that choice, and only then let the
+workflow run the holdout years, once, for every candidate. Every step has a timestamped commit.
+
+The result is mixed, which is the point (Section~\ref{sec:results}). The shortlist held two candidates.
+My finalist, the turn-of-the-month strategy, failed out of sample. The other, volatility-managed momentum
+with a bear-market switch, survived over 26 years with a Sharpe ratio more than double that of plain
+momentum and a worst drawdown cut from \MomHoldBenchDD\% to \MomHoldDD\%. It avoided the 2009 momentum
+crash almost entirely. A third strategy did well in the holdout without having been shortlisted. I report
+it, but as a post-hoc observation, not a finding.
+
+\section{The tournament}\label{sec:design}
+
+\subsection{Pre-registration}
+The file \texttt{configs/tournament.yaml} fixes, for each candidate, its rule, its grid of variants, its
+benchmark, its one-way trading cost, and its training and holdout years. It also fixes three rules:
+\begin{description}[nosep,leftmargin=1.2em]
+\item[Variant:] within each candidate, the variant with the best net Sharpe ratio on training years.
+\item[Shortlist:] candidates whose chosen variant beats its benchmark's training Sharpe ratio and whose
+deflated Sharpe ratio \citep{bailey2014}, computed against all \NVariants{} variants in the tournament,
+exceeds 0.90.
+\item[Finalist:] chosen by the author from the shortlist on training results only.
+\end{description}
+Every decision at the close of day $t$ uses data up to the close of day $t-1$, and all returns are net of
+the stated costs on traded notional. Table~\ref{tab:timeline} gives the record.
+
+\begin{table}[h]\centering\small
+\caption{The record, 28 November 2026 (South African time). Every commit is public in the repository.}\label{tab:timeline}
+\begin{tabular}{llp{11cm}}\toprule
+Time & Commit & Step \\ \midrule
+15:02 & \texttt{d7cb040} & Pre-registration committed; no tournament data downloaded yet \\
+15:05 & \texttt{cb0e281} & Engine and candidate code committed \\
+15:06 & \texttt{274cb1e} & Workflow downloads data, runs training years, commits leaderboard; tag \texttt{tournament-frozen} \\
+15:09 & \texttt{9cd163a} & Finalist chosen from the shortlist and committed \\
+15:10 & \texttt{3722a4a} & Workflow runs the holdout years once for every candidate and commits the results \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Candidates}
+\paragraph{Month-end flows.} \citet{harvey2025} show that institutional rebalancing near month end is
+predictable and moves prices. The rule shorts the month's winner between stocks (SPY) and long Treasuries
+(TLT), and buys the loser, from $k$ days before month end to the last close, if their month-to-date gap
+exceeds a threshold. The twist is a reversal leg: hold the opposite position for the first days of the
+new month. Training 2002--2013, holdout 2014 onwards.
+
+\paragraph{Turn of the month.} Stock returns concentrate around the turn of the month
+\citep{lakonishok1988,mcconnell2008}. The rule holds the market from $k$ days before month end to day $j$
+of the next month and T-bills otherwise. The twist holds it only when the market is above its 200-day
+average. Training 1927--1999 on the Fama--French market, holdout 2000 onwards.
+
+\paragraph{Bitcoin demon.} Rebalancing a volatile asset against cash harvests its volatility
+\citep{luenberger1998}, and Bitcoin is the most volatile liquid asset. The rule holds a target weight in
+Bitcoin with a no-trade band, optionally delaying purchases while its three-month trend is negative.
+Training 2015--2019, holdout 2020 onwards.
+
+\paragraph{Volatility-managed momentum.} Scaling the momentum factor to constant volatility roughly
+doubles its Sharpe ratio \citep{barroso2015}. Momentum crashes come in bear markets, when the market
+rebounds \citep{daniel2016}. The rule sets exposure to the Fama--French momentum factor each month to a
+12\% volatility target, capped at 2. The twist switches it off when the market's 24-month return is
+negative, optionally only when market volatility is also high. Training 1928--1999, holdout 2000 onwards.
+
+\paragraph{Volatility-managed market.} \citet{moreira2017} scale the market by its recent variance;
+later work questions how well this works out of sample \citep{cederburg2020}. The rule targets 16\%
+volatility, capped, and adds a 10-month trend filter. Same years as the turn of the month.
+
+\paragraph{Multi-asset trend.} Each of eight ETFs (US, developed and emerging equities, 7--10 and 20-year
+Treasuries, gold, commodities, real estate) is held at $1/8$ when its past return beats cash
+\citep{moskowitz2012,faber2007}, optionally scaled to 10\% volatility. The twist trades a position only
+when it drifts more than 20\% from target. Training 2008--2016, holdout 2017 onwards.
+
+\subsection{Data}
+All data is free and downloaded by \texttt{data/fetch.py}. The Fama--French daily market, T-bill and
+momentum factors come from Kenneth French's data library, from 1926 to September 2026. Dividend-adjusted
+daily closes for the ETFs and Bitcoin (BTC-USD, on US trading days) come from Yahoo Finance, to 27
+November 2026. Costs are one way on traded notional: 0.03\% for the flow strategy, 0.05\% for the market
+and ETF strategies, and 0.10\% for Bitcoin and for changes in momentum exposure. The momentum factor's
+own returns are before the cost of trading its underlying stocks, which is substantial
+\citep{novymarx2016}; Section~\ref{sec:implement} returns to this.
+
+\section{Results}\label{sec:results}
+
+\input{../results/tourney_tables/tournament.tex}
+
+\subsection{Training years and the shortlist}
+Table~\ref{tab:tournament} and Figure~\ref{fig:tournament} give the leaderboard. Two candidates passed
+the shortlist rule. Volatility-managed momentum with the bear switch had a training Sharpe ratio of
+\MomTrainSharpe{} against \MomTrainBench{} for plain momentum, with a deflated Sharpe ratio of \MomDSR.
+The turn of the month in uptrends had \TomTrainSharpe{} against \TomTrainBench{} for the market, and
+a deflated Sharpe ratio of \TomDSR. The Bitcoin demon just missed (deflated Sharpe ratio \BtcDSR{} on
+five training years), and the flow strategy, though profitable (\FlowTrainSharpe), had too short a
+training sample to clear the deflation (\FlowDSR). I chose the turn of the month as the finalist because
+it needs a single ETF and no leverage.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{tournament.pdf}
+\caption{Sharpe ratios of each candidate's chosen variant and its benchmark, training and holdout years.}
+\label{fig:tournament}
+\end{figure}
+
+\subsection{The finalist failed}
+Over 2000--\TomHoldEnd{} the turn-of-the-month strategy earned \TomHoldCagr\% a year with a Sharpe ratio
+of \TomHoldSharpe, against \TomHoldBenchCagr\% and \TomHoldBench{} for the market. It did cut the worst
+drawdown from \TomHoldBenchDD\% to \TomHoldDD\%, but mostly because it was in T-bills most of the time.
+No variant rescues it: the best of its eight variants reached a holdout Sharpe ratio of 0.36
+(Table~\ref{tab:variants}). The decline matches the pattern \citet{mclean2016} document for published
+anomalies, and the turn-of-the-month effect has been widely known since the late 1980s.
+
+\subsection{The survivor: volatility-managed momentum with a bear switch}
+Table~\ref{tab:momentum} and Figure~\ref{fig:momentum} show the shortlisted momentum strategy and its
+parts over both periods. Over 2000--\MomHoldEnd{} it earned \MomChosenHoCagr\% a year at \MomChosenHoVol\%
+volatility. That is a Sharpe ratio of \MomChosenHoSharpe, against \MomPlainHoSharpe{} for plain
+momentum ($p=\MomPHold$, the HAC test of \citealp{ledoit2008}). Its maximum drawdown was \MomChosenHoDD\%
+against \MomPlainHoDD\%. A stationary bootstrap \citep{politis1994} puts the drawdown difference of
+\MomBootDDDiff{} percentage points well outside chance ($p\MomBootDDP$); the difference in mean return,
+\MomBootMeanDiff{} points a year, is not significant on its own ($p=\MomBootMeanP$). The strategy was out
+of the market \MomShareOffHold\% of the time and averaged \MomAvgExpHold{} times exposure.
+
+\input{../results/tourney_tables/momentum.tex}
+
+The parts tell a consistent story. Volatility scaling alone, the \citet{barroso2015} strategy, does most
+of the work in both periods (holdout Sharpe ratio \MomVolonlyHoSharpe). The bear switch alone helps less
+(\MomBearonlyHoSharpe), and together they are best. The switch earns its place in the crashes
+(Table~\ref{tab:crash}). Over the six worst holdout months for plain momentum, which compounded
+to \MomWorstSumPlain\%, the strategy returned \MomWorstSumChosen\%. From March to May 2009,
+when momentum lost 46\% as the market rebounded from its low, it was flat. The one crash it did not avoid,
+January 2001, came before the market's two-year return had turned negative (it did so in March 2001).
+
+\input{../results/tourney_tables/crash.tex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{momentum.pdf}
+\caption{Volatility-managed momentum with a bear switch against plain momentum, 1928--\MomHoldEnd: growth
+of one unit, drawdown, and the strategy's exposure. Shaded: holdout years.}\label{fig:momentum}
+\end{figure}
+
+The result does not hinge on the variant chosen. All six pre-registered variants of this candidate have
+holdout Sharpe ratios between 0.51 and 0.57 (Table~\ref{tab:variants}).
+
+\input{../results/tourney_tables/variants.tex}
+
+\subsection{The others}
+The \emph{flow} strategy stayed profitable in its holdout (Sharpe ratio \FlowHoldSharpe{} on 2014--\FlowHoldEnd),
+in line with \citet{harvey2025}, but it trades about \FlowTurnover{} times its capital a year, and its
+short training sample kept it off the shortlist. The \emph{Bitcoin demon} matched its own monthly-rebalanced
+benchmark (\BtcHoldSharpe{} against \BtcHoldBench): the band saved little. \emph{Multi-asset trend} matched
+its equal-weight benchmark on Sharpe ratio (\TsHoldSharpe) and halved its drawdown, at a lower return.
+
+\emph{Volatility-managed equity with a trend filter} did well in the holdout: Sharpe ratio \VmHoldSharpe{}
+against \VmHoldBench{} for the market, and a drawdown of \VmHoldDD\% against \VmHoldBenchDD\%. But its
+training edge was small (\VmTrainSharpe{} against \VmTrainBench) and it failed the deflation (\VmDSR), so
+the pre-registered rule left it off the shortlist. Promoting it now would be exactly the after-the-fact
+selection this design exists to prevent. It is a candidate for a future frozen test, not a result.
+
+\section{Putting it to work}\label{sec:implement}
+The surviving strategy needs one number a month: the momentum factor's volatility over the last 126
+trading days, plus a check of the market's 24-month return. Two caveats matter for implementation.
+First, the Fama--French momentum factor is a long-short portfolio of US stocks rebalanced monthly. Its
+returns here are before the cost of that trading, which \citet{novymarx2016} show is large for momentum.
+The strategy itself adds little turnover (\MomTurnover{} times capital a year in exposure changes),
+and it tends to hold less momentum in volatile, crash-prone periods, when trading costs are typically highest.
+Second, exposure reaches twice capital in calm markets, which needs leverage.
+
+For readers who want a tradable version, the repository includes a QuantConnect algorithm
+(\texttt{qc/momentum\_tilt.py}). It holds the S\&P 500 plus a momentum tilt (the iShares momentum ETF
+minus the S\&P 500), sized monthly to a 5\% tracking-error target and switched off when the market's
+24-month return is negative. It is a long-only translation for illustration, not the strategy tested
+here, and its results should not be read as part of the evidence.
+
+\section{Conclusion}
+Under a pre-registered design, with \NVariants{} variants declared in advance and holdout years run once,
+volatility-managed momentum with a bear-market switch survived 26 years out of sample. It more than
+doubled plain momentum's Sharpe ratio and avoided its worst crash. The turn-of-the-month effect, my own
+pick, did not survive. Both outcomes are informative. The first adds a clean out-of-sample confirmation
+to the evidence of \citet{barroso2015} and \citet{daniel2016}. The second is a reminder that a strong
+long-run backtest of a well-known calendar effect is weak evidence for the future.
+
+The broader suggestion is procedural. A strategy search costs little extra to pre-register: one file
+committed before the data, one tag after training, and one commit for each decision. It makes every
+number in the paper checkable. I would rather report one survivor out of six with the receipts than one
+winner with none.
+
+\bibliographystyle{apalike}
+\begin{thebibliography}{99}\small
+\bibitem[Bailey and L\'opez de Prado(2014)]{bailey2014} Bailey, D.~H. and L\'opez de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. \emph{Journal of Portfolio Management}, 40(5):94--107.
+\bibitem[Barroso and Santa-Clara(2015)]{barroso2015} Barroso, P. and Santa-Clara, P. (2015). Momentum has its moments. \emph{Journal of Financial Economics}, 116(1):111--120.
+\bibitem[Cederburg et~al.(2020)]{cederburg2020} Cederburg, S., O'Doherty, M.~S., Wang, F. and Yan, X.~S. (2020). On the performance of volatility-managed portfolios. \emph{Journal of Financial Economics}, 138(1):95--117.
+\bibitem[Daniel and Moskowitz(2016)]{daniel2016} Daniel, K. and Moskowitz, T.~J. (2016). Momentum crashes. \emph{Journal of Financial Economics}, 122(2):221--247.
+\bibitem[Faber(2007)]{faber2007} Faber, M.~T. (2007). A quantitative approach to tactical asset allocation. \emph{Journal of Wealth Management}, 9(4):69--79.
+\bibitem[Harvey et~al.(2016)]{harvey2016} Harvey, C.~R., Liu, Y. and Zhu, H. (2016). \ldots and the cross-section of expected returns. \emph{Review of Financial Studies}, 29(1):5--68.
+\bibitem[Harvey et~al.(2025)]{harvey2025} Harvey, C.~R., Mazzoleni, M.~G. and Melone, A. (2025). The unintended consequences of rebalancing. NBER Working Paper 33554.
+\bibitem[Lakonishok and Smidt(1988)]{lakonishok1988} Lakonishok, J. and Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. \emph{Review of Financial Studies}, 1(4):403--425.
+\bibitem[Ledoit and Wolf(2008)]{ledoit2008} Ledoit, O. and Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio. \emph{Journal of Empirical Finance}, 15(5):850--859.
+\bibitem[Luenberger(1998)]{luenberger1998} Luenberger, D.~G. (1998). \emph{Investment Science}. Oxford University Press.
+\bibitem[McConnell and Xu(2008)]{mcconnell2008} McConnell, J.~J. and Xu, W. (2008). Equity returns at the turn of the month. \emph{Financial Analysts Journal}, 64(2):49--64.
+\bibitem[McLean and Pontiff(2016)]{mclean2016} McLean, R.~D. and Pontiff, J. (2016). Does academic research destroy stock return predictability? \emph{Journal of Finance}, 71(1):5--32.
+\bibitem[Moreira and Muir(2017)]{moreira2017} Moreira, A. and Muir, T. (2017). Volatility-managed portfolios. \emph{Journal of Finance}, 72(4):1611--1644.
+\bibitem[Moskowitz et~al.(2012)]{moskowitz2012} Moskowitz, T.~J., Ooi, Y.~H. and Pedersen, L.~H. (2012). Time series momentum. \emph{Journal of Financial Economics}, 104(2):228--250.
+\bibitem[Nosek et~al.(2018)]{nosek2018} Nosek, B.~A., Ebersole, C.~R., DeHaven, A.~C. and Mellor, D.~T. (2018). The preregistration revolution. \emph{Proceedings of the National Academy of Sciences}, 115(11):2600--2606.
+\bibitem[Novy-Marx and Velikov(2016)]{novymarx2016} Novy-Marx, R. and Velikov, M. (2016). A taxonomy of anomalies and their trading costs. \emph{Review of Financial Studies}, 29(1):104--147.
+\bibitem[Politis and Romano(1994)]{politis1994} Politis, D.~N. and Romano, J.~P. (1994). The stationary bootstrap. \emph{Journal of the American Statistical Association}, 89(428):1303--1313.
+\bibitem[Rattray et~al.(2020)]{rattray2020} Rattray, S., Granger, N., Harvey, C.~R. and Van Hemert, O. (2020). Strategic rebalancing. \emph{Journal of Portfolio Management}, 46(6):10--31.
+\end{thebibliography}
+
+\appendix
+\section{Reproduction and an earlier study}
+The repository \repo{} holds the pre-registration (\texttt{configs/tournament.yaml}), the training
+leaderboard and chosen variants (tag \texttt{tournament-frozen}), the finalist choice
+(\texttt{configs/tournament\_choice.json}), the holdout results, and the code. The workflows
+\texttt{tournament} and \texttt{tournament-analysis} download the data and rebuild every number. Free data
+sources revise history (Yahoo re-adjusts prices), so a rerun may differ in the last decimal.
+
+The same repository holds an earlier frozen study by the same author, run the same day. It tested
+state-dependent rebalancing bands against Strategic Rebalancing in nine portfolios, including three
+markets that tax share purchases. It found no out-of-sample gain over a fixed band. That study, with its
+own pre-registration and tag \texttt{design-frozen}, counts as part of this search, and its full write-up
+is in \texttt{paper/}.
+
+\section{Use of AI}
+I used Claude (Anthropic) as a coding and writing assistant. It drafted and tested the code, the data
+scripts and the QuantConnect algorithms, and edited the text. The candidates, the pre-registration, the
+choice of finalist, the checks of the results and all conclusions are mine.
+\end{document}
