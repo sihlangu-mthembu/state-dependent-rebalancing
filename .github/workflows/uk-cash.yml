@@ -19,4 +19,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/holdout_ukcash
           git commit -m "Robustness: test E with corrected sterling cash" || echo nothing
-          git pull --rebase origin main && git push origin HEAD:main
+          git checkout -- . && git pull --rebase origin main && git push origin HEAD:main

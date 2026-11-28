@@ -246,6 +246,11 @@ def macros(res, chosen, cfg) -> str:
         m(f"{p}DDdiff", pct(r["tests"]["boot_vs_sr"]["dd_diff"]))
         m(f"{p}Start", r["window"][0][:4]); m(f"{p}End", r["window"][1][:4])
         m(f"{p}EndDate", r["window"][1])
+        for rid, short in [("strategic_rebalancing", "SR"), ("fixed_band", "FB"), ("monthly", "Mon")]:
+            dd_ = r["decomp"].loc[rid]
+            for part in ["level", "timing", "taxes", "costs"]:
+                v = abs(dd_[part]) if part in ("taxes", "costs") else dd_[part]
+                m(f"{p}{short}Dec{part.capitalize()}", f"{1e4*v:.1f}")
         dc = r["decomp"].loc["state_band"]
         for part in ["level", "timing", "costs", "taxes"]:
             m(f"{p}Dec{part.capitalize()}", f"{1e4*dc[part]:.0f}")
@@ -299,7 +304,7 @@ def tab_sources(root: Path):
              r"\label{tab:sources}",
              r"\begin{tabular}{p{1.6cm}p{2.1cm}p{8.6cm}l}\toprule File & Dates & Source & SHA-256 \\ \midrule"]
     for f, v in rep.get("files", {}).items():
-        lines.append(f"{esc(f)} & {v['first'][:7]} to {v['last'][:7]} & {esc(v['note'])} & "
+        lines.append(f"{esc(f)} & {v['first'][:7]} to {v['last'][:7]} & {esc(v["note"].replace("from FRED Yahoo", "from Yahoo"))} & "
                      f"\\texttt{{{rep.get('sha256', {}).get(f, '')[:12]}}} \\\\")
     cl = rep.get("cleaning", {})
     lines += [r"\bottomrule\end{tabular}",

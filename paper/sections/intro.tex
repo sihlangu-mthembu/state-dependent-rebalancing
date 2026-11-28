@@ -1,0 +1,41 @@
+\section{Introduction}\label{sec:intro}
+
+Every multi-asset portfolio has a rebalancing rule, and the rule is an active strategy. Rebalancing to
+fixed weights sells what has risen and buys what has fallen. That earns a premium when prices revert,
+the ``Shannon's demon'' of \citet{luenberger1998}, and costs money when they trend, because rebalancing
+behaves like a short straddle on the relative performance of the assets \citep{granger2014}.
+\citet{rattray2020} show that delaying rebalancing while stocks trend down, which they call Strategic
+Rebalancing, cuts the drawdowns of a 60-40 portfolio.
+
+Theory goes further. With trading costs, the optimal rule is a no-trade band around the target
+\citep{davis1990}. When returns are predictable, the band should move with the state of the market
+\citep{lynch2000,cds2020}. When buying costs more than selling, as under a purchase-only securities tax, the
+band should be lopsided. Yet investors use fixed bands, calendar dates or an on/off trend switch, and large
+investors' predictable rebalancing is itself costly \citep{harvey2025}.
+
+This paper asks whether the theory pays in practice. I write down a simple band with four parameters
+(Section~\ref{sec:rule}): a base half-width; a widening of the edge that trades against the trend; a
+narrowing of both edges when prices chop back and forth; and a widening of the buy edge by the cost of
+buying. Setting parameters to zero recovers a fixed band, the lopsided band of \citet{davis1990}, a
+trend-only band close to Strategic Rebalancing, and a pure demon. I test it on nine portfolios, three of
+them in markets that tax share purchases: South Africa (0.25\%), the United Kingdom (0.5\%) and France
+(0.2--0.4\%).
+
+The design is built to be hard to fool (Section~\ref{sec:data}). The grid, metrics and main claim were
+committed before any data was downloaded. Parameters were chosen on training years by a rule that prefers
+broad regions to lucky points, and the choice was committed and tagged by an automated workflow before
+the holdout code could run. Every rule is also compared at the same average stock weight, and its return
+over a cost-free benchmark is split exactly into level, timing, cost and tax parts.
+
+The answers are mostly negative, and I think useful (Section~\ref{sec:results}):
+\begin{enumerate}\setlength\itemsep{1pt}
+\item State-dependence does not pay out of sample. Training picked a plain fixed band for both US tests.
+Elsewhere the chosen state-dependent band never beat the fixed band by more than 0.001 in Sharpe ratio.
+\item Bands beat Strategic Rebalancing on Sharpe ratio in all nine tests, by 0.00 to 0.03, significantly in
+two. Strategic Rebalancing gives up return through poor timing in every holdout, but it keeps the
+shallowest drawdown in the US 60-40 test, which is what it was designed for.
+\item Purchase taxes barely matter for portfolio rebalancing. Monthly rebalancing pays \DMonDecTaxes{},
+\EMonDecTaxes{} and \FMonDecTaxes{} basis points a year in tax in South Africa, the UK and France,
+because a 60/40 portfolio buys only a few percent of its value each year.
+\end{enumerate}
+Section~\ref{sec:implement} gives a QuantConnect implementation anyone can rerun.

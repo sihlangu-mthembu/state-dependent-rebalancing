@@ -1,0 +1,15 @@
+\begin{table}[h]\centering\footnotesize
+\caption{Data files built by \texttt{data/fetch.py}, with the first 12 characters of each file's SHA-256.}\label{tab:sources}
+\begin{tabular}{p{1.6cm}p{2.1cm}p{8.6cm}l}\toprule File & Dates & Source & SHA-256 \\ \midrule
+us\_6040.csv & 1962-01 to 2026-09 & Ken French market; 10-year par bond from Yahoo \^{}TNX (CBOE 10-year yield) & \texttt{8033729db2e2} \\
+us\_demon.csv & 1926-07 to 2026-09 & Ken French market and one-month T-bill & \texttt{23c568eac1ce} \\
+etf\_spy.csv & 2007-05 to 2026-11 & SPY against BIL, adjusted closes & \texttt{0e8554f3c6e1} \\
+etf\_efa.csv & 2007-05 to 2026-11 & EFA against BIL, adjusted closes & \texttt{5de6ad8b0a78} \\
+etf\_eem.csv & 2007-05 to 2026-11 & EEM against BIL, adjusted closes & \texttt{e19e08895a1a} \\
+etf\_gld.csv & 2007-05 to 2026-11 & GLD against BIL, adjusted closes & \texttt{ae52daa025eb} \\
+za.csv & 2009-01 to 2026-11 & Satrix 40 (JSE Top 40) via Yahoo STX40.JO (adjusted); cash from DBnomics IMF/IFS/M.ZA.FITB\_PA, rate data to 2025-03-01, carried forward after & \texttt{98faa6597355} \\
+uk.csv & 2009-01 to 2026-11 & iShares Core FTSE 100 via Yahoo ISF.L (adjusted); cash from DBnomics IMF/IFS/M.GB.FITB\_PA, rate data to 2016-08-01, carried forward after & \texttt{4f00ece29138} \\
+fr.csv & 2008-01 to 2026-11 & CAC 40 tracker via Yahoo CAC.PA (adjusted); cash from ECB Euribor 3-month, rate data to 2026-10-01, carried forward after & \texttt{ca2f783dfa69} \\
+\bottomrule\end{tabular}
+\par\smallskip Prices replaced as isolated bad ticks: BIL 0, SPY 0, EFA 0, EEM 0, GLD 0, STX40.JO 1, ISF.L 0, CAC.PA 0.
+\end{table}

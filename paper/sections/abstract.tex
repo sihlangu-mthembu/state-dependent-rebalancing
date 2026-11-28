@@ -1,0 +1,14 @@
+Rebalancing theory says the no-trade band around a target weight should move with the market and
+should be lopsided when buying costs more than selling. Practice uses fixed bands or Strategic
+Rebalancing, which delays rebalancing in negative trends. I test a simple band whose edges widen with
+trend, narrow when prices chop, and widen on the buy side by the cost of a purchase tax. The test
+covers nine portfolios: US 60-40 and stocks-versus-bills from 1965, four ETF sleeves, and the
+taxed equity markets of South Africa, the United Kingdom and France. Parameters are chosen on
+training years only and frozen in a public commit before any holdout run. Out of sample the
+state-dependent band beats Strategic Rebalancing on Sharpe ratio in all nine tests, but by at most
+0.03 and significantly at 5\% in only two. It never beats a well-chosen fixed band, which training
+picked outright for both US tests. Strategic Rebalancing keeps the shallowest drawdowns in the US
+60-40 test (\ASRDD\% versus \ASDBDD\%), so the pre-stated main claim fails. Purchase taxes of
+0.25--0.5\% cost a monthly-rebalanced 60/40 portfolio under 2 basis points a year, too little to
+justify tax-aware bands. The practical advice is simple: use a fixed band, and add a trend delay only
+for drawdown protection.
