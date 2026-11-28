@@ -42,7 +42,7 @@ main_claim: >
 
 tests:
   A:   {name: "US 60-40",            file: us_6040.csv,  train_end: "1999-12-31", buy_cost: 0.0010, sell_cost: 0.0010, tax: []}
-  B:   {name: "US stocks / T-bills", file: us_demon.csv, train_end: "1999-12-31", buy_cost: 0.0010, sell_cost: 0.0010, tax: []}
+  B:   {name: "US stocks / T-bills", file: us_demon.csv, train_end: "1999-12-31", start: "1965-01-04", buy_cost: 0.0010, sell_cost: 0.0010, tax: []}
   C1:  {name: "SPY / BIL",           file: etf_spy.csv,  train_end: half, buy_cost: 0.0003, sell_cost: 0.0003, tax: []}
   C2:  {name: "EFA / BIL",           file: etf_efa.csv,  train_end: half, buy_cost: 0.0003, sell_cost: 0.0003, tax: []}
   C3:  {name: "EEM / BIL",           file: etf_eem.csv,  train_end: half, buy_cost: 0.0003, sell_cost: 0.0003, tax: []}
