@@ -1,0 +1,100 @@
+\section{Results}\label{sec:results}
+
+\subsection{What training chose}
+Table~\ref{tab:summary} lists the versions chosen on training years. For both US tests the neighbourhood
+rule picked a plain fixed band ($a=b=c=0$): over 1965--1999, neither the trend nor the choppiness signal
+improved on a fixed band once its neighbours were averaged in. In six of the other seven tests the choice
+narrows the band when prices chop ($b=10\%$), and only the SPY test widens it with trend. The tax term was
+never chosen in the taxed markets ($c=0$ in D, E and F). The training Sharpe ratio of the chosen version
+survives the deflation for 144 tries in the US tests (deflated Sharpe ratio \ADSR{} and \BDSR) but not in
+most of the shorter samples (Table~\ref{tab:robust}).
+
+\subsection{Replication check}
+In test A, Strategic Rebalancing behaves as \citet{rattray2020} report: over 2000--\AEnd{} its maximum
+drawdown is \ASRDD\%, against \AMonDD\% for monthly rebalancing, at a similar Sharpe ratio (\ASRSharpe{}
+against \AMonSharpe). The five deepest drawdowns of the 60-40 benchmark (Table~\ref{tab:worst}) show where
+that protection comes from.
+
+\input{../results/tables/summary.tex}
+
+\subsection{Holdout performance}
+Tables~\ref{tab:untaxed} and~\ref{tab:taxed} give the full results; Table~\ref{tab:summary} condenses them.
+Three findings stand out.
+
+\paragraph{Bands edge out Strategic Rebalancing on Sharpe ratio, not on drawdown.} The state-dependent
+band has a higher holdout Sharpe ratio than Strategic Rebalancing in \NBeatSR{} of \NTests{} tests, but the gap is
+small: 0.00 to 0.03. It is significant at 5\% only for gold (C4) and South Africa (D). In the US
+60-40 test the band's maximum drawdown is \ASDBDD\%, against \ASRDD\% for Strategic Rebalancing. The
+pre-stated main claim therefore fails: the band has the higher Sharpe ratio in tests A and B (not
+significantly, $p=\APSR$ and $\BPSR$) but the deeper drawdown.
+
+\paragraph{State-dependence adds nothing over a fixed band.} Where training chose a state-dependent
+version, its holdout Sharpe ratio was never more than 0.001 above the fixed band's, and on average it was
+lower. The second half of the main claim also fails: the average Sharpe gain over the fixed band is
+\GainFBTaxed{} in the taxed markets and \GainFBETF{} in the ETF tests, not larger where purchases are taxed.
+
+\paragraph{Purchase taxes are second order.} A monthly rebalance to 60\% pays only \DMonDecTaxes,
+\EMonDecTaxes{} and \FMonDecTaxes{} basis points a year in purchase tax in South Africa, the UK and France
+(Table~\ref{tab:decomp}). The reason is arithmetic: a 60/40 portfolio rebalanced monthly turns over about
+10\% of its value a year, half of it purchases, so even a 0.5\% tax costs a few basis points. Bands cut
+this further. There is little left for a tax-aware band to save, which is why training never chose one.
+
+\input{../results/tables/main_untaxed.tex}
+\input{../results/tables/main_taxed.tex}
+
+\subsection{Where the return comes from}
+Table~\ref{tab:decomp} splits each rule's return over a cost-free monthly rebalance using
+equation~\eqref{eq:decomp}. Two patterns hold across tests. First, Strategic Rebalancing's timing term is
+negative in every holdout: delaying purchases in downtrends cost more in the recoveries than it saved in
+the declines, so its value lies in drawdown control, not return. Second, the bands' gains are partly a
+level effect. In test B the band's average stock weight is \BSDBWeight\%, not 60\%: of its gain over the benchmark,
+\BDecLevel{} basis points a year come from holding more stocks and \BDecTiming{} from timing. Matching average risk
+(Table~\ref{tab:robust}) narrows but does not remove its edge over Strategic Rebalancing.
+
+\input{../results/tables/decomp.tex}
+
+\subsection{When the band wins}
+Table~\ref{tab:regimes} sorts holdout months by the signals known at their start. In the US 60-40 test the
+band beats Strategic Rebalancing in three of the four cells and loses only in persistent downtrends,
+exactly where a trend delay is meant to help. In the taxed markets the holdouts are short (89 months or
+fewer) and the cells hold 11 to 26 months each, so their signs carry little information.
+
+\input{../results/tables/regimes.tex}
+
+\subsection{Robustness}
+Doubling non-tax costs, checking mid-month instead of at month end, and matching average risk leave the
+ordering unchanged (Table~\ref{tab:robust}). Figure~\ref{fig:heat} shows the holdout Sharpe ratio minus
+Strategic Rebalancing's for every version in test A: all of them beat it, and wider bands do best. The
+narrow band chosen on 1965--1999 is in the weakest corner of the holdout map, a reminder that the
+training choice, not the best holdout cell, is what an investor could have used.
+
+\UKCashNote
+
+\input{../results/tables/robust.tex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{heat_A.pdf}
+\caption{Test A, holdout Sharpe ratio minus Strategic Rebalancing's, across the band's base half-width and
+its trend (left) or choppiness (right) term, the other terms at the chosen values.}\label{fig:heat}
+\end{figure}
+
+\input{../results/tables/worst.tex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{wealth_A.pdf}
+\caption{Test A, holdout: growth of one unit and drawdown for the band (the fixed band chosen on training
+years), Strategic Rebalancing and monthly rebalancing.}\label{fig:wealth}
+\end{figure}
+
+\section{Putting it to work}\label{sec:implement}
+The rule needs a month-end price check and four numbers. \QCText
+
+\paragraph{Predictability.} \citet{harvey2025} warn that rebalancing others can anticipate gets traded
+against. A band trades less often than a calendar rule (about \ATrades{} trades over the 27-year US
+holdout, against one a month), and only \ASameCrowd\% of its trades in test A fell on a day when a standard
+investor using a 2\% threshold traded in the same direction. Moving the check away from month end, which
+costs nothing in our tests, would make it harder still to front-run.
+
+\paragraph{Capacity and taxes.} The rule trades a few percent of the portfolio a year, in index funds or
+index baskets, so capacity is not a constraint. Investors facing a purchase tax can keep the simple band:
+at these turnover levels the tax is a rounding error.

@@ -2,7 +2,7 @@
 # Paste this file into a new Python project on quantconnect.com and press Backtest.
 # Set the parameter `rule` to `state_band` (default) or `strategic` to run the
 # Strategic Rebalancing benchmark on the same data, fees and dates.
-# Parameters default to the values frozen in configs/chosen.json for test A.
+# Parameters default to the values frozen in configs/chosen.json for test C1 (SPY / BIL).
 from AlgorithmImports import *
 import numpy as np
 
@@ -15,13 +15,13 @@ class StateDependentBand(QCAlgorithm):
         self.set_cash(1_000_000)
         self.rule = self.get_parameter("rule", "state_band")
         self.target = float(self.get_parameter("target", "0.60"))
-        self.delta0 = float(self.get_parameter("delta0", "__DELTA0__"))
-        self.a = float(self.get_parameter("a", "__A__"))
-        self.b = float(self.get_parameter("b", "__B__"))
-        self.c = float(self.get_parameter("c", "__C__"))
+        self.delta0 = float(self.get_parameter("delta0", "0.10"))
+        self.a = float(self.get_parameter("a", "0.10"))
+        self.b = float(self.get_parameter("b", "0.0"))
+        self.c = float(self.get_parameter("c", "0.0"))
         self.buy_cost = float(self.get_parameter("buy_cost", "0.0003"))
         self.risky = self.add_equity(self.get_parameter("risky", "SPY"), Resolution.DAILY).symbol
-        self.safe = self.add_equity(self.get_parameter("safe", "IEF"), Resolution.DAILY).symbol
+        self.safe = self.add_equity(self.get_parameter("safe", "BIL"), Resolution.DAILY).symbol
         self.set_benchmark(self.risky)
         self.started = False
         self.schedule.on(self.date_rules.month_end(self.risky),

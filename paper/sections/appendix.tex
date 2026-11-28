@@ -1,0 +1,24 @@
+\section{Data and reproduction}\label{app:data}
+
+The repository \url{https://github.com/sihlangu-mthembu/state-dependent-rebalancing} contains:
+\texttt{configs/design.yaml}, the grid, test rules and main claim, first committed as
+\texttt{\DesignCommit} before any data was downloaded; \texttt{configs/chosen.json}, the training choice,
+committed by the workflow and tagged \texttt{design-frozen} (commit \texttt{\FrozenCommit});
+\texttt{data/fetch.py}, which downloads every series; \texttt{src/bands}, the engine, rules, statistics and
+report; and \texttt{tests}, which check among other things that the four-part breakdown adds up exactly,
+that no trade happens inside the band, that tax is charged only on purchases and that signals use no
+future data. \texttt{make reproduce} downloads the data and rebuilds every table and figure. The GitHub
+Actions workflow \texttt{paper} ran the freeze and the holdout; its logs are public.
+
+Free sources change: Yahoo revises adjusted prices and FRED was unreachable from GitHub's servers on the
+day of the run, so the US 10-year yield came from Yahoo (\texttt{\^{}TNX}) and the short rates from
+DBnomics (IMF) and the ECB. The sterling and rand T-bill series end before the sample does and are carried
+forward; Section~\ref{sec:results} reports a check for the UK. Table~\ref{tab:sources} gives each file's
+dates and checksum.
+
+\input{../results/tables/sources.tex}
+
+\section{Use of AI}
+I used Claude (Anthropic) as a coding and writing assistant: to draft and test the backtest code, the data
+scripts and the QuantConnect algorithm, and to edit the text. The research question, the test design, the
+decision to freeze it before the holdout, the checks of the results and all conclusions are mine.
