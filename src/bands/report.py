@@ -263,6 +263,11 @@ def macros(res, chosen, cfg) -> str:
         m(f"{p}ChDelta", f"{100*c['chosen']['delta0']:.1f}"); m(f"{p}ChA", f"{100*c['chosen']['a']:.1f}")
         m(f"{p}ChB", f"{100*c['chosen']['b']:.0f}"); m(f"{p}ChC", f"{c['chosen']['c']:.0f}")
         m(f"{p}FixedDelta", f"{100*c['fixed_delta0']:.1f}")
+    uk = Path(__file__).resolve().parents[2] / "results" / "holdout_ukcash" / "E" / "table.csv"
+    if uk.exists():
+        u = pd.read_csv(uk, index_col=0)
+        for rid, short in [("state_band", "SDB"), ("strategic_rebalancing", "SR"), ("fixed_band", "FB")]:
+            m(f"ECash{short}Sharpe", num(u.loc[rid, "sharpe"]))
     # cross-test aggregates for the main claim
     gain_fb = {k: res[k]["table"].loc["state_band", "sharpe"] - res[k]["table"].loc["fixed_band", "sharpe"] for k in res}
     gain_sr = {k: res[k]["table"].loc["state_band", "sharpe"] - res[k]["table"].loc["strategic_rebalancing", "sharpe"] for k in res}
