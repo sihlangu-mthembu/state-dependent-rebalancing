@@ -4,6 +4,8 @@ Code, data scripts, pre-registrations and results for two frozen studies by Sihl
 
 ## 1. Six remixed anomalies, one frozen test (main paper)
 
+Published: [doi.org/10.5281/zenodo.24629010](https://doi.org/10.5281/zenodo.24629010) (Zenodo). Also submitted to SSRN.
+
 `paper_tournament/main.pdf`: a tournament of six strategies, each a published anomaly with one new twist.
 Every candidate and all 58 variants were committed before any data was downloaded. Variants and a shortlist
 were chosen on training years only. The holdout years were run once, after the finalist was chosen.
