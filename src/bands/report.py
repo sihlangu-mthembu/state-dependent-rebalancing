@@ -268,12 +268,36 @@ def macros(res, chosen, cfg) -> str:
     return "\n".join(out) + "\n"
 
 
+def tab_data(cfg, chosen, root: Path):
+    rep = json.loads((root / "data" / "report.json").read_text()) if (root / "data" / "report.json").exists() else {}
+    files = rep.get("files", {})
+    lines = [r"\begin{table}[t]\centering\small",
+             r"\caption{Test beds. Costs are per unit traded, one way; purchase taxes apply to buys only. "
+             r"Training and holdout years after a three-year warm-up for the signals.}\label{tab:data}",
+             r"\begin{tabular}{llllll}\toprule",
+             r"Test & Risky / safe sleeve & Training & Holdout & Cost & Purchase tax \\ \midrule"]
+    sleeves = {"A": "US market / 10-yr Treasury", "B": "US market / T-bills", "C1": "SPY / BIL", "C2": "EFA / BIL",
+               "C3": "EEM / BIL", "C4": "GLD / BIL", "D": "Satrix 40 (JSE Top 40) / ZAR 3m",
+               "E": "iShares FTSE 100 / GBP 3m", "F": "CAC 40 fund / EUR 3m"}
+    for k, t in cfg["tests"].items():
+        if k not in chosen:
+            continue
+        c = chosen[k]
+        tax = ", ".join(f"{100*r:.2g}\\% from {d[:4]}" if len(t["tax"]) > 1 else f"{100*r:.2g}\\%"
+                        for d, r in t["tax"]) or "none"
+        lines.append(f"{k} & {sleeves[k]} & {c['train'][0][:7]} to {c['train'][1][:7]} & "
+                     f"{c['holdout'][0][:7]} to {c['holdout'][1][:7]} & {100*t['buy_cost']:.2f}\\% & {tax} \\\\")
+    lines += [r"\bottomrule\end{tabular}", r"\end{table}"]
+    return "\n".join(lines)
+
+
 def build(cfg, out: Path):
     out = Path(out)
     chosen = json.loads((Path(__file__).resolve().parents[2] / "configs" / "chosen.json").read_text())
     res = load(out, cfg)
     tdir, fdir = out / "tables", out / "figures"
     fdir.mkdir(parents=True, exist_ok=True)
+    write(tdir / "data.tex", tab_data(cfg, chosen, Path(__file__).resolve().parents[2]))
     write(tdir / "main_untaxed.tex", tab_main(res, cfg, [k for k in UNTAXED if k in res],
           "Untaxed tests, holdout years. Net of trading costs.", "tab:untaxed"))
     write(tdir / "main_taxed.tex", tab_main(res, cfg, [k for k in TAXED if k in res],

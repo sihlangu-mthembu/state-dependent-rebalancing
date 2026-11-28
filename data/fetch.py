@@ -19,11 +19,11 @@ UA = {"User-Agent": "Mozilla/5.0 (research script; state-dependent-rebalancing)"
 REPORT: dict = {}
 
 
-def get(url, tries=4):
+def get(url, tries=4, timeout=(15, 60)):
     for k in range(tries):
         try:
             print(f"  GET {url}", flush=True)
-            r = requests.get(url, headers=UA, timeout=(15, 60))
+            r = requests.get(url, headers=UA, timeout=timeout)
             if r.status_code == 200 and r.content:
                 return r.content
             print(f"  {url} -> HTTP {r.status_code}")
@@ -56,7 +56,7 @@ def fred(series: list[str]) -> tuple[pd.Series, str]:
     last_err = None
     for s in series:
         try:
-            raw = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}")
+            raw = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}", tries=1, timeout=(5, 20))
             df = pd.read_csv(io.BytesIO(raw))
             df.columns = ["date", "value"]
             df["date"] = pd.to_datetime(df["date"])
@@ -68,6 +68,48 @@ def fred(series: list[str]) -> tuple[pd.Series, str]:
         except Exception as e:
             last_err = e
     raise RuntimeError(f"no FRED series worked: {series}: {last_err}")
+
+
+def dbnomics(series_ids: list[str]) -> tuple[pd.Series, str]:
+    """Monthly series mirrored by DBnomics (IMF, OECD), no key needed."""
+    last_err = None
+    for sid in series_ids:
+        try:
+            raw = get(f"https://api.db.nomics.world/v22/series/{sid}?observations=1&format=json", tries=2)
+            doc = json.loads(raw)["series"]["docs"][0]
+            s = pd.Series(pd.to_numeric(pd.Series(doc["value"]), errors="coerce").values,
+                          index=pd.PeriodIndex(doc["period"], freq="M").to_timestamp()).dropna()
+            if len(s) > 24:
+                REPORT[f"dbnomics_{sid}"] = {"first": str(s.index[0].date()), "last": str(s.index[-1].date())}
+                return s, f"DBnomics {sid}"
+        except Exception as e:
+            last_err = e
+            print(f"  dbnomics {sid}: {e}")
+    raise RuntimeError(f"no DBnomics series worked: {series_ids}: {last_err}")
+
+
+def ecb_euribor3m() -> tuple[pd.Series, str]:
+    url = ("https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA"
+           "?format=csvdata")
+    df = pd.read_csv(io.BytesIO(get(url, tries=2)))
+    s = pd.Series(df["OBS_VALUE"].values, index=pd.PeriodIndex(df["TIME_PERIOD"], freq="M").to_timestamp()).dropna()
+    REPORT["ecb_euribor3m"] = {"first": str(s.index[0].date()), "last": str(s.index[-1].date())}
+    return s, "ECB Euribor 3-month"
+
+
+def short_rate(fred_ids, dbn_ids, ecb=False) -> tuple[pd.Series, str]:
+    """Try FRED, then DBnomics, then (euro) the ECB."""
+    tries = [lambda: fred(fred_ids)]
+    if ecb:
+        tries.append(ecb_euribor3m)
+    tries.append(lambda: dbnomics(dbn_ids))
+    err = None
+    for f in tries:
+        try:
+            return f()
+        except Exception as e:
+            err = e
+    raise RuntimeError(f"no short-rate source worked: {err}")
 
 
 def yahoo(tickers: list[str], start="1990-01-01") -> tuple[pd.Series, str]:
@@ -162,7 +204,13 @@ def write(name: str, risky: pd.Series, safe: pd.Series, rf: pd.Series, note: str
 
 def build_us():
     ff = french_daily()
-    y10, sid = fred(["DGS10"])
+    try:
+        y10, sid = fred(["DGS10"])
+    except Exception:
+        y10, t = yahoo(["^TNX"], start="1962-01-01")
+        if y10.median() > 20:          # quoted in tenths of a percent in some periods
+            y10 = y10 / 10.0
+        sid = f"Yahoo {t} (CBOE 10-year yield)"
     y10 = y10.reindex(ff.index).ffill().dropna()
     bond = bond_returns(y10)
     mkt = ff["mkt_rf"] + ff["rf"]
@@ -186,17 +234,20 @@ def build_etfs():
 
 def build_taxed():
     specs = [
-        ("za.csv", ["STX40.JO"], ["IR3TIB01ZAM156N", "INTGSTZAM193N", "IR3TTS01ZAM156N"], "Satrix 40 (JSE Top 40)"),
-        ("uk.csv", ["ISF.L", "^FTSE"], ["IR3TIB01GBM156N", "IR3TTS01GBM156N", "INTGSTGBM193N"], "iShares Core FTSE 100"),
-        ("fr.csv", ["CAC.PA", "C40.PA", "^FCHI"], ["IR3TIB01EZM156N", "IR3TTS01EZM156N"], "CAC 40 tracker"),
+        ("za.csv", ["STX40.JO"], ["IR3TIB01ZAM156N"], ["IMF/IFS/M.ZA.FITB_PA", "OECD/MEI/ZAF.IR3TIB01.ST.M"],
+         False, "Satrix 40 (JSE Top 40)"),
+        ("uk.csv", ["ISF.L", "^FTSE"], ["IR3TIB01GBM156N"], ["IMF/IFS/M.GB.FITB_PA", "OECD/MEI/GBR.IR3TIB01.ST.M"],
+         False, "iShares Core FTSE 100"),
+        ("fr.csv", ["CAC.PA", "C40.PA", "^FCHI"], ["IR3TIB01EZM156N"], ["IMF/IFS/M.U2.FIMM_PA"],
+         True, "CAC 40 tracker"),
     ]
-    for f, tickers, rates, label in specs:
+    for f, tickers, rates, dbn, ecb, label in specs:
         try:
             p, src = yahoo(tickers, start="1995-01-01")
             r = to_returns(clean_prices(p, src))
-            rate, rid = fred(rates)
+            rate, rid = short_rate(rates, dbn, ecb)
             cash = rate_daily(rate, r.index)
-            write(f, r, cash, cash, f"{label} via Yahoo {src} (adjusted); cash from FRED {rid}, "
+            write(f, r, cash, cash, f"{label} via Yahoo {src} (adjusted); cash from {rid}, "
                                     f"rate data to {rate.index[-1].date()}, carried forward after")
         except Exception as e:
             REPORT.setdefault("failed", {})[f] = str(e)

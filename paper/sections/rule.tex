@@ -1,0 +1,35 @@
+\section{The rule}\label{sec:rule}
+
+The portfolio holds a risky sleeve at a target weight $w^*=60\%$ and a safe sleeve. At each month end the
+investor compares the risky weight $w_t$ with a band around the target,
+\begin{equation}
+w^* - \delta^{buy}_t \;\le\; w_t \;\le\; w^* + \delta^{sell}_t ,
+\end{equation}
+does nothing inside it, and trades to the nearest edge outside it. Two signals move the edges. Both use
+data up to the close of the day before the trade.
+
+\paragraph{Trend score.} $T_t$ is the average sign of the risky sleeve's return over the safe sleeve across
+the last 1, 3 and 12 months (21, 63 and 252 trading days), so $T_t\in\{-1,-\tfrac13,\tfrac13,1\}$. It is
+the multi-horizon time-series momentum signal of \citet{moskowitz2012} applied to the relative return, as
+in \citet{rattray2020}.
+
+\paragraph{Choppiness score.} $M_t = 1 - \mathrm{VR}_t(4)$, capped at $\pm0.5$, where $\mathrm{VR}_t(4)$ is the
+\citet{lo1988} variance ratio of weekly relative log returns at a four-week horizon over the last three
+years. $M_t>0$ means moves have tended to reverse \citep{poterba1988}, which is when rebalancing earns its
+premium \citep{luenberger1998}; $M_t<0$ means moves have tended to persist.
+
+\paragraph{The edges.}
+\begin{equation}\label{eq:edges}
+\delta^{sell}_t = \delta_0 + a\max(T_t,0) - b\,M_t, \qquad
+\delta^{buy}_t = \delta_0 + a\max(-T_t,0) - b\,M_t + c\,\tau_t,
+\end{equation}
+both clipped to $[1\%,20\%]$, where $\tau_t$ is the cost of buying, tax included. In an uptrend the sell
+edge widens and winners run; in a downtrend the buy edge widens and the investor does not buy into a fall
+too early; when prices chop back and forth both edges narrow and the band harvests reversals; where buying is
+taxed the buy edge is wider by $c\,\tau_t$. In a downtrend in a taxed market the trend and the tax push the
+same edge outward.
+
+Four numbers set the rule. Setting some of them to zero recovers simpler rules: $a=b=c=0$ is a fixed
+symmetric band; $a=b=0$ is the lopsided band of \citet{davis1990}; $b=c=0$ is a trend-only band, a
+close cousin of Strategic Rebalancing; $a=c=0$ is a pure ``demon'' that harvests reversals. We search
+$\delta_0\in\{2.5,5,7.5,10\}\%$, $a\in\{0,2.5,5,10\}\%$, $b\in\{0,5,10\}\%$ and $c\in\{0,4,8\}$: 144 versions.

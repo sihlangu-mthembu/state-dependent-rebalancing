@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,multirow,graphicx,caption,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}
+\graphicspath{{../results/figures/}}
+\input{../results/numbers.tex}
+\input{commit.tex}
+
+\title{Let It Drift? State-Dependent Rebalancing Bands,\\ Strategic Rebalancing and Taxes on Buying Shares}
+\author{Sihlangu Mthembu\thanks{Independent researcher. Code, data scripts and the frozen test design:
+\url{https://github.com/sihlangu-mthembu/state-dependent-rebalancing}. QuantConnect backtests are linked in
+Section~\ref{sec:implement}. I used an AI assistant (Claude, by Anthropic) to help write the code and edit the
+text; the research design, the checks and all conclusions are my own responsibility.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} rebalancing, no-trade region, transaction costs, securities transaction tax,
+trend following, mean reversion, Strategic Rebalancing.\quad \textbf{JEL:} G11, G12, H24.
+
+\input{sections/intro}
+\input{sections/prior}
+\input{sections/rule}
+\input{sections/data}
+\input{sections/results}
+\input{sections/conclusion}
+
+\bibliographystyle{apalike}
+\begin{thebibliography}{99}
+\bibitem[Bailey and L\'opez de Prado(2014)]{bailey2014}
+Bailey, D.~H. and L\'opez de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias,
+backtest overfitting and non-normality. \emph{Journal of Portfolio Management}, 40(5):94--107.
+\bibitem[Collin-Dufresne et~al.(2020)]{cds2020}
+Collin-Dufresne, P., Daniel, K.~D. and Sa\u{g}lam, M. (2020). Liquidity regimes and optimal dynamic asset
+allocation. \emph{Journal of Financial Economics}, 136(2):379--406.
+\bibitem[Davis and Norman(1990)]{davis1990}
+Davis, M.~H.~A. and Norman, A.~R. (1990). Portfolio selection with transaction costs.
+\emph{Mathematics of Operations Research}, 15(4):676--713.
+\bibitem[French(2026)]{french}
+French, K.~R. (2026). Data Library: Fama/French 3 factors, daily.
+\url{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}.
+\bibitem[Granger et~al.(2014)]{granger2014}
+Granger, N., Greenig, D., Harvey, C.~R., Rattray, S. and Zou, D. (2014). Rebalancing risk. Working paper, SSRN.
+\bibitem[Harvey et~al.(2025)]{harvey2025}
+Harvey, C.~R., Mazzoleni, M.~G. and Melone, A. (2025). The unintended consequences of rebalancing.
+NBER Working Paper 33554.
+\bibitem[Ledoit and Wolf(2008)]{ledoit2008}
+Ledoit, O. and Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio.
+\emph{Journal of Empirical Finance}, 15(5):850--859.
+\bibitem[Lo and MacKinlay(1988)]{lo1988}
+Lo, A.~W. and MacKinlay, A.~C. (1988). Stock market prices do not follow random walks: evidence from a
+simple specification test. \emph{Review of Financial Studies}, 1(1):41--66.
+\bibitem[Luenberger(1998)]{luenberger1998}
+Luenberger, D.~G. (1998). \emph{Investment Science}. Oxford University Press.
+\bibitem[Lynch and Balduzzi(2000)]{lynch2000}
+Lynch, A.~W. and Balduzzi, P. (2000). Predictability and transaction costs: the impact on rebalancing rules
+and behavior. \emph{Journal of Finance}, 55(5):2285--2309.
+\bibitem[Moskowitz et~al.(2012)]{moskowitz2012}
+Moskowitz, T.~J., Ooi, Y.~H. and Pedersen, L.~H. (2012). Time series momentum.
+\emph{Journal of Financial Economics}, 104(2):228--250.
+\bibitem[NBIM(2018)]{nbim2018}
+Norges Bank Investment Management (2018). No-trade band rebalancing rules: expected returns and
+transaction costs. Discussion Note 01/2018.
+\bibitem[Politis and Romano(1994)]{politis1994}
+Politis, D.~N. and Romano, J.~P. (1994). The stationary bootstrap. \emph{Journal of the American Statistical
+Association}, 89(428):1303--1313.
+\bibitem[Poterba and Summers(1988)]{poterba1988}
+Poterba, J.~M. and Summers, L.~H. (1988). Mean reversion in stock prices: evidence and implications.
+\emph{Journal of Financial Economics}, 22(1):27--59.
+\bibitem[Rattray et~al.(2020)]{rattray2020}
+Rattray, S., Granger, N., Harvey, C.~R. and Van Hemert, O. (2020). Strategic rebalancing.
+\emph{Journal of Portfolio Management}, 46(6):10--31.
+\end{thebibliography}
+
+\appendix
+\input{sections/appendix}
+\end{document}

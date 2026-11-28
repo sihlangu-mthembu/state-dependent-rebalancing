@@ -1,0 +1,30 @@
+\section{Related work}\label{sec:prior}
+
+\paragraph{No-trade regions.} With proportional trading costs, the optimal policy for a single risky asset
+is a no-trade interval around the frictionless target: do nothing inside it and trade to its nearest edge
+outside it \citep{davis1990}. Unequal buying and selling costs make the interval lopsided. A purchase-only
+tax is the extreme case: selling is cheap and buying is expensive, so the lower edge should sit further from
+the target than the upper edge.
+
+\paragraph{State-dependent regions.} \citet{lynch2000} show that when returns are predictable the no-trade
+region depends on the state and is, on average, wider and higher. \citet{cds2020} solve a regime-switching
+version in which expected returns, volatility and trading costs all change with the regime; the optimal
+investor trades faster in persistent, risky and liquid states. Both papers are theory calibrated to US data.
+Neither gives an investor a rule they can run, and neither is tested out of sample.
+
+\paragraph{Strategic Rebalancing.} \citet{rattray2020} start from the observation of \citet{granger2014}
+that rebalancing to fixed weights behaves like a short straddle on the relative performance of the assets,
+which deepens drawdowns when one asset keeps falling. Their remedy is to delay rebalancing while a
+trend-following signal says the stock market is in a negative trend. The rule cuts the drawdowns of a 60-40
+portfolio. It is an on/off switch on a calendar rule: it has no band, treats buying and selling alike and
+ignores taxes.
+
+\paragraph{Predictable rebalancing.} \citet{harvey2025} find that calendar and threshold rebalancing by
+large investors is predictable enough to be traded against, at a cost to those investors of about \$16
+billion a year, and call for new approaches. A band whose edges move with the market is harder to
+anticipate than a fixed 2\% threshold.
+
+\paragraph{What is left.} The theory says bands should move with the state and be lopsided when costs are;
+practice uses fixed bands \citep{nbim2018} or the on/off delay. We found no paper that tests a simple,
+state-dependent, cost-aware band out of sample, against Strategic Rebalancing, in markets that tax
+purchases. This paper does.

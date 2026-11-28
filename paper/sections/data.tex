@@ -1,0 +1,66 @@
+\section{Data, costs and test design}\label{sec:data}
+
+\subsection{Six test beds}
+Table~\ref{tab:data} lists the tests. Tests A and B use US data back to 1962: the value-weighted market and
+one-month T-bill from \citet{french}, and a constant-maturity 10-year Treasury whose daily return we compute
+from the FRED 10-year yield by repricing yesterday's par bond at today's yield and adding the accrued coupon.
+Test A is the 60-40 stock-bond portfolio of \citet{rattray2020}; test B replaces the bond with T-bills, the
+original two-asset ``demon'' pairing. Test C uses four ETFs (US, developed and emerging equities and gold),
+each against a T-bill ETF.
+
+Tests D to F use three markets that tax purchases of shares: South Africa (Securities Transfer Tax, 0.25\%),
+the United Kingdom (stamp duty reserve tax, 0.5\%) and France (financial transaction tax: 0.2\% from August
+2012, 0.3\% from January 2017 and 0.4\% from April 2025). Sales are not taxed. The risky sleeve is the
+national large-cap index, tracked by a local index fund's dividend-adjusted price; the safe sleeve earns the
+local three-month rate from FRED. The investor is assumed to hold the index shares directly, so every top-up
+pays the tax. An index fund would be exempt in all three markets, which is why the untaxed tests use funds.
+All data are free and downloaded by the repository's scripts; Appendix~\ref{app:data} lists each series, its
+dates and its checksum.
+
+\input{../results/tables/data.tex}
+
+\paragraph{Approximations.} A few FTSE 100 and CAC 40 members are incorporated abroad and pay no UK or
+French tax, so charging all of them slightly overstates the tax. The three-month rates are interbank rates,
+not T-bill yields; they move the safe sleeve's return equally for every rule. Non-tax costs are assumptions;
+we rerun every test at twice those costs.
+
+\subsection{Benchmarks}
+Every rule pays the same costs and taxes: buy and hold; monthly and quarterly rebalancing to 60\%; a fixed
+symmetric band whose width is chosen on training years; and Strategic Rebalancing, which rebalances monthly
+to 60\% but skips the month while the 12-month relative trend of the two sleeves is negative.
+
+\subsection{Test rules, fixed before any holdout result}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{Training and holdout years.} Tests A and B train on 1965--1999 (after a three-year warm-up) and
+are judged on 2000 to \AEnd. Tests C to F train on the first half of their sample and are judged on the
+second.
+\item \emph{Choice on training years only.} We compute each version's net Sharpe ratio, average it over its
+neighbours on the grid, and take the version with the best neighbourhood average: the middle of the best
+region, not its single best point.
+\item \emph{A frozen design.} The grid, metrics and main claim were committed before any data was
+downloaded. The training choice was committed automatically and tagged \texttt{design-frozen}
+(commit \texttt{\FrozenCommit}) before the holdout code ran; the workflow refuses to run the holdout
+otherwise and refuses to retrain once the tag exists.
+\item \emph{One main claim, stated in advance.} In the holdout, the state-dependent band has a higher net
+Sharpe ratio and a smaller maximum drawdown than Strategic Rebalancing in tests A and B, and its average
+Sharpe gain over the fixed band is larger in the taxed markets than in the untaxed ETF tests.
+\item \emph{Same average risk.} A band lets the weight drift, so a rule could ``win'' by holding more stocks.
+Each rule is also run with its target shifted until its average stock weight equals the benchmark's.
+\item \emph{Statistics.} Sharpe differences use the HAC delta method of \citet{ledoit2008}; differences in
+mean return and drawdown use the stationary bootstrap of \citet{politis1994} with a six-month mean block.
+The chosen version's training Sharpe ratio is discounted for 144 tries with the deflated Sharpe ratio of
+\citet{bailey2014}.
+\end{enumerate}
+
+\subsection{Where the return comes from}
+Let $x_t$ be the risky sleeve's return minus the safe sleeve's, $w_t$ a rule's weight and $w^b_t$ the weight
+of a cost-free monthly rebalance to 60\%. The rule's daily return over that benchmark is exactly
+$(w_t-w^b_t)x_t - c_t - \tau_t$, so its mean splits into four parts:
+\begin{equation}\label{eq:decomp}
+\overline{r - r^b} = \underbrace{\overline{(w - w^b)}\;\bar x}_{\text{level}}
+ + \underbrace{\mathrm{Cov}(w_t - w^b_t,\,x_t)}_{\text{timing}}
+ - \underbrace{\bar c}_{\text{costs}} - \underbrace{\bar\tau}_{\text{taxes}} .
+\end{equation}
+\emph{Level} is the gain from simply holding more or less of the risky sleeve. \emph{Timing} is the skill:
+being heavier just before the risky sleeve does well. A good rule should win on timing, costs or taxes,
+not on level.

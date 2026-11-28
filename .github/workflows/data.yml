@@ -13,15 +13,15 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e ".[fetch]"
       - name: US index data
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: python -u data/fetch.py us
         continue-on-error: true
       - name: ETFs
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: python -u data/fetch.py etfs
         continue-on-error: true
       - name: Taxed markets
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: python -u data/fetch.py taxed
         continue-on-error: true
       - run: ls -la data/clean || true
