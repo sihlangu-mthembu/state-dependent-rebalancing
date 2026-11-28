@@ -1,0 +1,187 @@
+{
+  "ken_french_daily": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+    "first": "1926-07-01",
+    "last": "2026-09-30"
+  },
+  "yahoo_^TNX": {
+    "first": "1962-01-02",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "files": {
+    "us_6040.csv": {
+      "first": "1962-01-03",
+      "last": "2026-09-30",
+      "days": 16294,
+      "note": "Ken French market; 10-year par bond from FRED Yahoo ^TNX (CBOE 10-year yield)"
+    },
+    "us_demon.csv": {
+      "first": "1926-07-01",
+      "last": "2026-09-30",
+      "days": 26338,
+      "note": "Ken French market and one-month T-bill"
+    },
+    "etf_spy.csv": {
+      "first": "2007-05-31",
+      "last": "2026-11-27",
+      "days": 4906,
+      "note": "SPY against BIL, adjusted closes"
+    },
+    "etf_efa.csv": {
+      "first": "2007-05-31",
+      "last": "2026-11-27",
+      "days": 4906,
+      "note": "EFA against BIL, adjusted closes"
+    },
+    "etf_eem.csv": {
+      "first": "2007-05-31",
+      "last": "2026-11-27",
+      "days": 4906,
+      "note": "EEM against BIL, adjusted closes"
+    },
+    "etf_gld.csv": {
+      "first": "2007-05-31",
+      "last": "2026-11-27",
+      "days": 4906,
+      "note": "GLD against BIL, adjusted closes"
+    },
+    "za.csv": {
+      "first": "2009-01-05",
+      "last": "2026-11-27",
+      "days": 4462,
+      "note": "Satrix 40 (JSE Top 40) via Yahoo STX40.JO (adjusted); cash from DBnomics IMF/IFS/M.ZA.FITB_PA, rate data to 2025-03-01, carried forward after"
+    },
+    "uk.csv": {
+      "first": "2009-01-05",
+      "last": "2026-11-27",
+      "days": 4523,
+      "note": "iShares Core FTSE 100 via Yahoo ISF.L (adjusted); cash from DBnomics IMF/IFS/M.GB.FITB_PA, rate data to 2016-08-01, carried forward after"
+    },
+    "fr.csv": {
+      "first": "2008-01-03",
+      "last": "2026-11-27",
+      "days": 4837,
+      "note": "CAC 40 tracker via Yahoo CAC.PA (adjusted); cash from ECB Euribor 3-month, rate data to 2026-10-01, carried forward after"
+    },
+    "t_ff.csv": {
+      "first": "1926-11-03",
+      "last": "2026-09-30",
+      "days": 26237,
+      "note": "Ken French market, T-bill, momentum (UMD)"
+    },
+    "t_etf.csv": {
+      "first": "1993-02-01",
+      "last": "2026-11-27",
+      "days": 8515,
+      "note": "Yahoo adjusted closes; first valid date per column varies"
+    }
+  },
+  "yahoo_BIL": {
+    "first": "2007-05-30",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "cleaning": {
+    "BIL": 0,
+    "SPY": 0,
+    "EFA": 0,
+    "EEM": 0,
+    "GLD": 0,
+    "STX40.JO": 1,
+    "ISF.L": 0,
+    "CAC.PA": 0,
+    "TLT": 0,
+    "IEF": 0,
+    "DBC": 0,
+    "VNQ": 0,
+    "BTC-USD": 0
+  },
+  "yahoo_SPY": {
+    "first": "1993-01-29",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_EFA": {
+    "first": "2001-08-27",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_EEM": {
+    "first": "2003-04-14",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_GLD": {
+    "first": "2004-11-18",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_STX40.JO": {
+    "first": "2009-01-02",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "dbnomics_IMF/IFS/M.ZA.FITB_PA": {
+    "first": "1957-01-01",
+    "last": "2025-03-01"
+  },
+  "yahoo_ISF.L": {
+    "first": "2009-01-02",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "dbnomics_IMF/IFS/M.GB.FITB_PA": {
+    "first": "1964-01-01",
+    "last": "2016-08-01"
+  },
+  "yahoo_CAC.PA": {
+    "first": "2008-01-02",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "ecb_euribor3m": {
+    "first": "1994-01-01",
+    "last": "2026-10-01"
+  },
+  "sha256": {
+    "etf_eem.csv": "e19e08895a1a8b95ee6c7320e8f15db11eae59eb11fe33067d0a5c1c627434fc",
+    "etf_efa.csv": "5de6ad8b0a78f02e9ad6c93b5d65813196c56e1ae9052d343145096cab24b34b",
+    "etf_gld.csv": "ae52daa025ebefe6ff9624e3ac6baea9209ed2c330f0a804a8e9b5ed559ea00d",
+    "etf_spy.csv": "0e8554f3c6e1dad4ff00b81bac7cfc583f3639f6b70ee440a7567332e3947f23",
+    "fr.csv": "ca2f783dfa69dd53568222fb56123e44674292a534415c4eb0cb5cc4101dae85",
+    "uk.csv": "4f00ece29138fed402705180ac26d6476d3f3453da531ff3ec60733a01ba5691",
+    "us_6040.csv": "8033729db2e2d2141b16913fe0bd401b4c2c6de81d75652b6d91274ab0e63558",
+    "us_demon.csv": "23c568eac1ceafe532dccf140d1e97e83d096f4f521151ecedfa402da6344832",
+    "za.csv": "98faa65973553c11ddd8755a968cd8a850bcf7ec9cf37796503c84e1f66775a1"
+  },
+  "ken_french_umd_daily": {
+    "first": "1926-11-03",
+    "last": "2026-09-30"
+  },
+  "yahoo_TLT": {
+    "first": "2002-07-30",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_IEF": {
+    "first": "2002-07-30",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_DBC": {
+    "first": "2006-02-06",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_VNQ": {
+    "first": "2004-09-29",
+    "last": "2026-11-27",
+    "adjusted": true
+  },
+  "yahoo_BTC-USD": {
+    "first": "2014-09-17",
+    "last": "2026-11-28",
+    "adjusted": true
+  }
+}

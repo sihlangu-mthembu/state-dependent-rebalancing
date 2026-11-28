@@ -1,0 +1,65 @@
+T1_flow {'k': 1, 'reversal_days': 0, 'threshold': 0.0} Sharpe 0.49 CAGR 0.041 DD -0.12
+T1_flow {'k': 1, 'reversal_days': 0, 'threshold': 0.02} Sharpe 0.39 CAGR 0.033 DD -0.08
+T1_flow {'k': 1, 'reversal_days': 2, 'threshold': 0.0} Sharpe 0.66 CAGR 0.087 DD -0.17
+T1_flow {'k': 1, 'reversal_days': 2, 'threshold': 0.02} Sharpe 0.71 CAGR 0.087 DD -0.11
+T1_flow {'k': 2, 'reversal_days': 0, 'threshold': 0.0} Sharpe 0.11 CAGR 0.020 DD -0.15
+T1_flow {'k': 2, 'reversal_days': 0, 'threshold': 0.02} Sharpe 0.29 CAGR 0.035 DD -0.12
+T1_flow {'k': 2, 'reversal_days': 2, 'threshold': 0.0} Sharpe 0.48 CAGR 0.072 DD -0.24
+T1_flow {'k': 2, 'reversal_days': 2, 'threshold': 0.02} Sharpe 0.60 CAGR 0.083 DD -0.17
+T1_flow {'k': 3, 'reversal_days': 0, 'threshold': 0.0} Sharpe 0.40 CAGR 0.051 DD -0.17
+T1_flow {'k': 3, 'reversal_days': 0, 'threshold': 0.02} Sharpe 0.41 CAGR 0.049 DD -0.14
+T1_flow {'k': 3, 'reversal_days': 2, 'threshold': 0.0} Sharpe 0.56 CAGR 0.088 DD -0.22
+T1_flow {'k': 3, 'reversal_days': 2, 'threshold': 0.02} Sharpe 0.70 CAGR 0.103 DD -0.15
+T2_tom {'k': 1, 'j': 2, 'trend_filter': False} Sharpe 0.65 CAGR 0.072 DD -0.34
+T2_tom {'k': 1, 'j': 2, 'trend_filter': True} Sharpe 0.76 CAGR 0.064 DD -0.13
+T2_tom {'k': 1, 'j': 3, 'trend_filter': False} Sharpe 0.87 CAGR 0.093 DD -0.24
+T2_tom {'k': 1, 'j': 3, 'trend_filter': True} Sharpe 0.92 CAGR 0.076 DD -0.14
+T2_tom {'k': 2, 'j': 2, 'trend_filter': False} Sharpe 0.72 CAGR 0.082 DD -0.40
+T2_tom {'k': 2, 'j': 2, 'trend_filter': True} Sharpe 0.75 CAGR 0.069 DD -0.15
+T2_tom {'k': 2, 'j': 3, 'trend_filter': False} Sharpe 0.92 CAGR 0.104 DD -0.30
+T2_tom {'k': 2, 'j': 3, 'trend_filter': True} Sharpe 0.90 CAGR 0.081 DD -0.20
+T3_btc_demon {'w': 0.2, 'delta': 0.05, 'trend_delay': False} Sharpe 1.31 CAGR 0.239 DD -0.27
+T3_btc_demon {'w': 0.2, 'delta': 0.05, 'trend_delay': True} Sharpe 1.30 CAGR 0.234 DD -0.26
+T3_btc_demon {'w': 0.2, 'delta': 0.1, 'trend_delay': False} Sharpe 1.25 CAGR 0.255 DD -0.30
+T3_btc_demon {'w': 0.2, 'delta': 0.1, 'trend_delay': True} Sharpe 1.26 CAGR 0.252 DD -0.30
+T3_btc_demon {'w': 0.2, 'delta': 0.2, 'trend_delay': False} Sharpe 1.24 CAGR 0.315 DD -0.39
+T3_btc_demon {'w': 0.2, 'delta': 0.2, 'trend_delay': True} Sharpe 1.24 CAGR 0.315 DD -0.39
+T3_btc_demon {'w': 0.5, 'delta': 0.05, 'trend_delay': False} Sharpe 1.28 CAGR 0.531 DD -0.56
+T3_btc_demon {'w': 0.5, 'delta': 0.05, 'trend_delay': True} Sharpe 1.29 CAGR 0.524 DD -0.54
+T3_btc_demon {'w': 0.5, 'delta': 0.1, 'trend_delay': False} Sharpe 1.29 CAGR 0.561 DD -0.57
+T3_btc_demon {'w': 0.5, 'delta': 0.1, 'trend_delay': True} Sharpe 1.28 CAGR 0.549 DD -0.55
+T3_btc_demon {'w': 0.5, 'delta': 0.2, 'trend_delay': False} Sharpe 1.24 CAGR 0.583 DD -0.63
+T3_btc_demon {'w': 0.5, 'delta': 0.2, 'trend_delay': True} Sharpe 1.24 CAGR 0.583 DD -0.63
+T4_vm_momentum {'lookback_days': 63, 'filter': 'none'} Sharpe 1.06 CAGR 0.173 DD -0.54
+T4_vm_momentum {'lookback_days': 63, 'filter': 'bear'} Sharpe 1.21 CAGR 0.181 DD -0.46
+T4_vm_momentum {'lookback_days': 63, 'filter': 'bear_and_highvol'} Sharpe 1.18 CAGR 0.181 DD -0.49
+T4_vm_momentum {'lookback_days': 126, 'filter': 'none'} Sharpe 1.06 CAGR 0.173 DD -0.51
+T4_vm_momentum {'lookback_days': 126, 'filter': 'bear'} Sharpe 1.22 CAGR 0.183 DD -0.40
+T4_vm_momentum {'lookback_days': 126, 'filter': 'bear_and_highvol'} Sharpe 1.18 CAGR 0.181 DD -0.46
+T5_vm_market {'lookback_days': 21, 'cap': 1.0, 'trend_filter': False} Sharpe 0.52 CAGR 0.097 DD -0.71
+T5_vm_market {'lookback_days': 21, 'cap': 1.0, 'trend_filter': True} Sharpe 0.57 CAGR 0.091 DD -0.46
+T5_vm_market {'lookback_days': 21, 'cap': 1.5, 'trend_filter': False} Sharpe 0.55 CAGR 0.117 DD -0.71
+T5_vm_market {'lookback_days': 21, 'cap': 1.5, 'trend_filter': True} Sharpe 0.58 CAGR 0.109 DD -0.57
+T5_vm_market {'lookback_days': 63, 'cap': 1.0, 'trend_filter': False} Sharpe 0.52 CAGR 0.098 DD -0.68
+T5_vm_market {'lookback_days': 63, 'cap': 1.0, 'trend_filter': True} Sharpe 0.57 CAGR 0.092 DD -0.43
+T5_vm_market {'lookback_days': 63, 'cap': 1.5, 'trend_filter': False} Sharpe 0.54 CAGR 0.115 DD -0.69
+T5_vm_market {'lookback_days': 63, 'cap': 1.5, 'trend_filter': True} Sharpe 0.57 CAGR 0.106 DD -0.55
+T6_tsmom {'lookback': 6, 'vol_scale': False, 'banded': False} Sharpe 0.54 CAGR 0.042 DD -0.08
+T6_tsmom {'lookback': 6, 'vol_scale': False, 'banded': True} Sharpe 0.55 CAGR 0.044 DD -0.08
+T6_tsmom {'lookback': 6, 'vol_scale': True, 'banded': False} Sharpe 0.63 CAGR 0.028 DD -0.05
+T6_tsmom {'lookback': 6, 'vol_scale': True, 'banded': True} Sharpe 0.61 CAGR 0.027 DD -0.06
+T6_tsmom {'lookback': 12, 'vol_scale': False, 'banded': False} Sharpe 0.45 CAGR 0.033 DD -0.10
+T6_tsmom {'lookback': 12, 'vol_scale': False, 'banded': True} Sharpe 0.46 CAGR 0.035 DD -0.09
+T6_tsmom {'lookback': 12, 'vol_scale': True, 'banded': False} Sharpe 0.60 CAGR 0.027 DD -0.06
+T6_tsmom {'lookback': 12, 'vol_scale': True, 'banded': True} Sharpe 0.60 CAGR 0.027 DD -0.06
+T6_tsmom {'lookback': 'blend_1_3_12', 'vol_scale': False, 'banded': False} Sharpe 0.51 CAGR 0.037 DD -0.08
+T6_tsmom {'lookback': 'blend_1_3_12', 'vol_scale': False, 'banded': True} Sharpe 0.51 CAGR 0.038 DD -0.09
+T6_tsmom {'lookback': 'blend_1_3_12', 'vol_scale': True, 'banded': False} Sharpe 0.58 CAGR 0.025 DD -0.05
+T6_tsmom {'lookback': 'blend_1_3_12', 'vol_scale': True, 'banded': True} Sharpe 0.57 CAGR 0.024 DD -0.05
+        candidate                                                   params    sharpe  bench_sharpe   dsr_all    max_dd  shortlist
+3  T4_vm_momentum                 {"lookback_days": 126, "filter": "bear"}  1.223059      0.666941  0.999861 -0.404299       True
+1          T2_tom                   {"k": 1, "j": 3, "trend_filter": true}  0.922575      0.473373  0.907834 -0.144344       True
+2    T3_btc_demon          {"w": 0.2, "delta": 0.05, "trend_delay": false}  1.309061      1.226035  0.889372 -0.273930      False
+0         T1_flow          {"k": 1, "reversal_days": 2, "threshold": 0.02}  0.710212      0.000000  0.408926 -0.109718      False
+5        T6_tsmom      {"lookback": 6, "vol_scale": true, "banded": false}  0.633152      0.295789  0.337672 -0.053660      False
+4    T5_vm_market  {"lookback_days": 21, "cap": 1.5, "trend_filter": true}  0.584314      0.472816  0.053716 -0.574242      False

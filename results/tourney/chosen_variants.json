@@ -1,0 +1,31 @@
+{
+  "T1_flow": {
+    "k": 1,
+    "reversal_days": 2,
+    "threshold": 0.02
+  },
+  "T2_tom": {
+    "k": 1,
+    "j": 3,
+    "trend_filter": true
+  },
+  "T3_btc_demon": {
+    "w": 0.2,
+    "delta": 0.05,
+    "trend_delay": false
+  },
+  "T4_vm_momentum": {
+    "lookback_days": 126,
+    "filter": "bear"
+  },
+  "T5_vm_market": {
+    "lookback_days": 21,
+    "cap": 1.5,
+    "trend_filter": true
+  },
+  "T6_tsmom": {
+    "lookback": 6,
+    "vol_scale": true,
+    "banded": false
+  }
+}
