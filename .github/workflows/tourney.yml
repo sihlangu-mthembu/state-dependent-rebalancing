@@ -1,0 +1,52 @@
+name: tournament
+# stage=train: download data, run every pre-registered variant on TRAINING years only,
+#              commit the leaderboard and each candidate's chosen variant, tag tournament-frozen.
+# stage=holdout: only after configs/tournament_choice.json (the finalist) is committed:
+#              run the holdout years once for every candidate's chosen variant.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "train or holdout"
+        default: train
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[fetch]"
+      - name: Guard
+        run: |
+          if [ "${{ inputs.stage }}" = "train" ] && git rev-parse -q --verify refs/tags/tournament-frozen; then
+            echo "tournament already frozen"; exit 1; fi
+          if [ "${{ inputs.stage }}" = "holdout" ]; then
+            git rev-parse -q --verify refs/tags/tournament-frozen
+            test -f configs/tournament_choice.json
+            git diff --exit-code tournament-frozen HEAD -- configs/tournament.yaml configs/tournament_chosen_variants.json
+          fi
+      - run: python -u data/fetch.py tourney
+      - name: Run
+        run: PYTHONPATH=src python -m tourney.run ${{ inputs.stage }} --out results/tourney | tee results/tourney_${{ inputs.stage }}.log
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.stage }}" = "train" ]; then
+            cp results/tourney/chosen_variants.json configs/tournament_chosen_variants.json
+            cp data/report.json results/tourney/data_report.json
+            git add configs/tournament_chosen_variants.json results/tourney results/tourney_train.log
+            git commit -m "Tournament: training-years leaderboard and chosen variants"
+            git tag -a tournament-frozen -m "Tournament variants chosen on training years only"
+            git checkout -- . && git pull --rebase origin main
+            git push origin HEAD:main && git push origin tournament-frozen
+          else
+            git add results/tourney results/tourney_holdout.log
+            git commit -m "Tournament: holdout run for every candidate" || echo nothing
+            git checkout -- . && git pull --rebase origin main && git push origin HEAD:main
+          fi

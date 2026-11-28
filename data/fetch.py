@@ -254,6 +254,41 @@ def build_taxed():
             print(f"FAILED {f}: {e}")
 
 
+def build_tourney():
+    """Data for the strategy tournament (configs/tournament.yaml)."""
+    ff = french_daily()
+    url = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
+           "F-F_Momentum_Factor_daily_CSV.zip")
+    z = zipfile.ZipFile(io.BytesIO(get(url)))
+    text = z.read(z.namelist()[0]).decode("latin-1")
+    rows = [[p.strip() for p in line.split(",")][:2] for line in text.splitlines()
+            if line.split(",")[0].strip().isdigit() and len(line.split(",")[0].strip()) == 8]
+    umd = pd.Series([float(r[1]) / 100 for r in rows], index=pd.to_datetime([r[0] for r in rows], format="%Y%m%d"))
+    REPORT["ken_french_umd_daily"] = {"first": str(umd.index[0].date()), "last": str(umd.index[-1].date())}
+    out = pd.DataFrame({"mkt": ff["mkt_rf"] + ff["rf"], "rf": ff["rf"], "umd": umd}).dropna()
+    out.index.name = "date"
+    CLEAN.mkdir(parents=True, exist_ok=True)
+    out.to_csv(CLEAN / "t_ff.csv", float_format="%.8g")
+    REPORT.setdefault("files", {})["t_ff.csv"] = {"first": str(out.index[0].date()), "last": str(out.index[-1].date()),
+                                                  "days": len(out), "note": "Ken French market, T-bill, momentum (UMD)"}
+    prices = {}
+    for t in ["SPY", "TLT", "IEF", "EFA", "EEM", "GLD", "DBC", "VNQ", "BIL", "BTC-USD"]:
+        p, src = yahoo([t], start="1993-01-01")
+        prices[t] = clean_prices(p, t)
+    px = pd.DataFrame(prices)
+    px.index = pd.to_datetime(px.index).tz_localize(None).normalize()
+    px = px[~px.index.duplicated()]
+    # US trading days only (BTC trades every day; its weekend moves accrue to the next trading day)
+    days = px["SPY"].dropna().index
+    px = px.reindex(px.index.union(days)).ffill().reindex(days)
+    rets = px.pct_change().iloc[1:]
+    rets.index.name = "date"
+    rets.to_csv(CLEAN / "t_etf.csv", float_format="%.8g")
+    REPORT["files"]["t_etf.csv"] = {"first": str(rets.index[0].date()), "last": str(rets.index[-1].date()),
+                                    "days": len(rets), "note": "Yahoo adjusted closes; first valid date per column varies"}
+    print("wrote t_ff.csv and t_etf.csv")
+
+
 def build_uk_cashfix():
     """Robustness for test E: the IMF UK T-bill series stops in Aug 2016. Splice it with the
     daily return of a sterling ultrashort bond fund (iShares ERNS.L) from then on."""
@@ -278,7 +313,8 @@ if __name__ == "__main__":
     parts = sys.argv[1:] or ["us", "etfs", "taxed"]
     for part in parts:
         try:
-            {"us": build_us, "etfs": build_etfs, "taxed": build_taxed, "uk_cashfix": build_uk_cashfix}[part]()
+            {"us": build_us, "etfs": build_etfs, "taxed": build_taxed, "uk_cashfix": build_uk_cashfix,
+             "tourney": build_tourney}[part]()
         except Exception as e:
             REPORT.setdefault("failed", {})[part] = str(e)
             print(f"FAILED {part}: {e}")
