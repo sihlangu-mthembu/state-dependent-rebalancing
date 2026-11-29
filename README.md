@@ -36,6 +36,8 @@ Rerun: workflow `paper`, or `make reproduce` locally.
 
 - `qc/momentum_tilt.py`: a long-only, ETF translation of the surviving momentum idea, for illustration.
   It was not part of the tested evidence.
+  Public backtest, June 2014 to August 2026: <https://www.quantconnect.cloud/backtest/cf38691cb8fd81565ecdc42ebb6ea2b9/>
+  (15.7% a year, Sharpe 0.62, maximum drawdown 33.9%, beta 1.03, after fees).
 - `qc/main.py`: the rebalancing band on SPY and BIL.
 
 ## Data

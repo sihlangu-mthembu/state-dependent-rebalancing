@@ -229,6 +229,9 @@ For readers who want a tradable version, the repository includes a QuantConnect 
 minus the S\&P 500), sized monthly to a 5\% tracking-error target and switched off when the market's
 24-month return is negative. It is a long-only translation for illustration, not the strategy tested
 here, and its results should not be read as part of the evidence.
+A public backtest of it on QuantConnect, from June 2014 to August 2026 with \$1 million and broker fees,
+is at \url{https://www.quantconnect.cloud/backtest/cf38691cb8fd81565ecdc42ebb6ea2b9/}. It returned
+15.7\% a year with a Sharpe ratio of 0.62, a maximum drawdown of 33.9\% and a beta of 1.03 to the S\&P 500.
 
 \section{Conclusion}
 Under a pre-registered design, with \NVariants{} variants declared in advance and holdout years run once,
